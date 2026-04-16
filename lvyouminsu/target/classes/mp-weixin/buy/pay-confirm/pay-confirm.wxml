@@ -1,0 +1,34 @@
+<view class="content">
+	<radio-group>
+		<view class="pay-type-content">
+			<view class="pay-type-item">
+				<image class="pay-icon" mode="heightFix" src="../../static/pay-confirm/weixin.png" alt></image>
+				<radio label="微信支付" checked="true" value="1" ></radio>
+			</view>
+			<view class="pay-type-item">
+				<image class="pay-icon" mode="heightFix" src="../../static/pay-confirm/zhifubao.png" alt></image>
+				<radio label="支付宝支付" value="2" ></radio>
+			</view>
+			<view class="pay-type-item">
+				<image class="pay-icon" mode="heightFix" src="../../static/pay-confirm/jianshe.png" alt></image>
+				<radio label="建设银行"  value="3" ></radio>
+			</view>
+			<view class="pay-type-item">
+				<image class="pay-icon" mode="heightFix" src="../../static/pay-confirm/nongye.png" alt></image>
+				<radio label="农业银行"  value="4" ></radio>
+			</view>
+			<view class="pay-type-item">
+				<image class="pay-icon" mode="heightFix" src="../../static/pay-confirm/zhongguo.png" alt></image>
+				<radio label="中国银行" value="5" ></radio>
+			</view>
+			<view class="pay-type-item">
+				<image class="pay-icon" mode="heightFix" src="../../static/pay-confirm/jiaotong.png" alt></image>
+				<radio label="交通银行" value="6"></radio>
+			</view>
+
+		</view>
+		<view class="buton-content">
+			<button bindtap="submitTap" class="pay-btn">确定</button>
+		</view>
+	</radio-group>
+</view>

@@ -1,0 +1,70 @@
+.content {
+	min-height: 100vh;
+	box-sizing: border-box;
+	.forget-box {
+		padding: 48rpx 24rpx 48rpx 24rpx;
+		background: #e8f1ed;
+		width: 100%;
+		min-height: 100vh;
+		position: relative;
+		height: auto;
+		.forget-form {
+			padding: 40rpx;
+			background: #fff;
+			display: block;
+			width: 100%;
+			text-align: center;
+			height: auto;
+			.forget-input {
+				margin: 0 0 8rpx 0;
+				width: 100%;
+				height: auto;
+				input {
+					border-radius: 0px;
+					padding: 0 24rpx 0 24rpx;
+					margin: 0 0 40rpx 0;
+					color: #333;
+					background: #fff;
+					width: 100%;
+					font-size: 28rpx;
+					border-color: #1ccb9690;
+					border-width: 2rpx;
+					border-style: dotted;
+					text-align: left;
+					height: 88rpx;
+				}
+			}
+			.forget-picker {
+				border-radius: 0 60rpx 0 0;
+				padding: 0;
+				margin: 0 0 24rpx 0;
+				width: 100%;
+				height: auto;
+				.forget-picker-view {
+					border-radius: 0px;
+					padding: 0 20rpx 0 20rpx;
+					color: #666;
+					background: #fff;
+					width: 100%;
+					font-size: 28rpx;
+					border-color: #1ccb9690;
+					border-width: 2rpx;
+					line-height: 88rpx;
+					border-style: dotted;
+					text-align: left;
+				}
+			}
+			.forgetbtn {
+				border: 0;
+				padding: 0px;
+				margin: 20rpx 0 0 0;
+				color: #fff;
+				background: #1ccb96;
+				width: 300rpx;
+				font-size: 32rpx;
+				line-height: 88rpx;
+				height: 88rpx;
+			}
+		}
+	}
+}

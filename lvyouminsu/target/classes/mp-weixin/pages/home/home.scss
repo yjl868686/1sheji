@@ -1,0 +1,656 @@
+.content{ 
+	min-height: 100vh;
+	box-sizing: border-box;
+	.home-box {
+		align-content: flex-start;
+		background: #e8f1ed;
+		display: flex;
+		width: 100%;
+		align-items: flex-start;
+		flex-wrap: wrap;
+		height: auto;
+		.list-swiper-4 {
+			margin: 40rpx 24rpx 20rpx 24rpx;
+			width: 100%;
+			position: relative;
+			height: 360rpx;
+			order: -1;
+			.animate__animated {
+				--animate-delay: 300ms;
+			}
+			.item {
+				border-radius: 32rpx;
+				top: 0%;
+				left: 0%;
+				background: none;
+				width: 100%;
+				position: absolute;
+				height: 360rpx;
+				.swiper-img {
+					border-radius: 32rpx;
+					object-fit: cover;
+					display: block;
+					width: 100%;
+					height: 360rpx;
+				}
+				.swiper-title {
+					padding: 8rpx 20rpx;
+					margin: -20rpx 0 0 0;
+					transform: translate3d(-50%, -50%, 0);
+					top: 50%;
+					color: #000;
+					left: 50%;
+					background: rgba(255, 255, 255, 0.3);
+					display: none;
+					font-size: 40rpx;
+					line-height: 1.5;
+					position: absolute;
+				}
+			}
+			.animate__navigation {
+				left: 0%;
+				bottom: 20rpx;
+				background: rgba(0,0,0,0);
+				display: flex;
+				width: 100%;
+				justify-content: center;
+				align-items: center;
+				position: absolute;
+				height: 40rpx;
+				.navigation-item {
+					border-radius: 100%;
+					margin: 0 4rpx;
+					background: #fff;
+					width: 16rpx;
+					height: 16rpx;
+				}
+				.active {
+					border-radius: 100%;
+					margin: 0 4rpx;
+					background: #23baf7;
+					width: 16rpx;
+					height: 16rpx;
+				}
+			}
+		}
+		.menu_view {
+			border-radius: 0px;
+			padding: 24rpx 0 24rpx 0;
+			margin: 20rpx 24rpx 0 24rpx;
+			background: #fff;
+			display: flex;
+			width: 100%;
+			flex-wrap: wrap;
+			height: auto;
+			.menu-item {
+				border-radius: 8rpx;
+				padding: 0;
+				margin: 0px 0px 16rpx 0px;
+				width: calc(25% - 0px);
+				height: auto;
+				.iconarr {
+					border-radius: 0px;
+					padding: 0;
+					margin: 0px auto;
+					color: #fff;
+					background: #fff;
+					display: block;
+					width: 96rpx;
+					font-size: 76rpx;
+					line-height: 96rpx;
+					text-align: center;
+					height: 96rpx;
+				}
+				.text {
+					padding: 0;
+					margin: 12rpx auto 0;
+					color: #333;
+					width: 100%;
+					font-size: 26rpx;
+					line-height: 28rpx;
+					text-align: center;
+				}
+			}
+		}
+		.recommend-box {
+			padding: 0 24rpx;
+			margin: 40rpx auto;
+			background: none;
+			width: 100%;
+			order: 1;
+			.recommend-title-box {
+				padding: 20rpx 20rpx 20rpx 100rpx;
+				margin: 0 0 0px;
+				background: url(http://codegen.caihongy.cn/20251202/227c1992d36346bdbe846faede7ca8d1.png) no-repeat 20rpx center,#fff;
+				font-weight: 600;
+				display: flex;
+				width: 100%;
+				border-color: #23baf7;
+				border-width: 0 0 0 0px;
+				justify-content: space-between;
+				position: relative;
+				border-style: solid;
+				text-align: left;
+				.recommend-title {
+					color: #1ccb96;
+					font-weight: 600;
+					font-size: 44rpx;
+				}
+				.recommend-more-box {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					.more-text {
+						color: #1ccb96;
+						font-weight: 500;
+						font-size: 28rpx;
+					}
+					.iconfont {
+						color: #1ccb96;
+						font-weight: 500;
+						font-size: 28rpx;
+					}
+				}
+			}
+			.list3 {
+				padding: 20rpx;
+				margin: 0;
+				background: #fff;
+				width: 100%;
+				height: auto;
+				.list-item {
+					margin: 0 0 20rpx 0;
+					align-content: center;
+					background: #fff;
+					display: flex;
+					width: 100%;
+					border-color: #1ccb9650;
+					border-width: 2rpx;
+					justify-content: space-between;
+					align-items: center;
+					border-style: solid;
+					flex-wrap: wrap;
+					height: auto;
+					.list-item-image {
+						margin: 0 20rpx 0 0;
+						object-fit: cover;
+						display: block;
+						width: 30%;
+						height: 240rpx;
+					}
+					.list-item-body {
+						padding: 0;
+						margin: 0;
+						align-content: center;
+						flex: 1;
+						display: flex;
+						width: 65%;
+						align-items: center;
+						flex-wrap: wrap;
+						height: auto;
+						.list-item-title {
+							padding: 0 0px;
+							margin: 0;
+							overflow: hidden;
+							color: #333;
+							white-space: nowrap;
+							font-weight: 600;
+							width: 100%;
+							font-size: 28rpx;
+							line-height: 48rpx;
+							text-overflow: ellipsis;
+							order: 1;
+						}
+						.list-item-price {
+							padding: 0 0px;
+							margin: 0;
+							color: #d70000;
+							width: 100%;
+							font-size: 28rpx;
+							line-height: 48rpx;
+							text-align: left;
+							order: 2;
+						}
+						.time-box {
+							padding: 0 0px;
+							margin: 0 0px 0 0;
+							display: inline-block;
+							width: 49%;
+							order: 3;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #EF7061;
+								line-height: 1.5;
+							}
+							.text {
+								color: #EF7061;
+								line-height: 1.5;
+							}
+						}
+						.publisher-box {
+							padding: 0 0px;
+							margin: 0 0px 0 0;
+							display: inline-block;
+							width: 49%;
+							order: 4;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #3c91bd;
+								line-height: 1.5;
+							}
+							.text {
+								color: #3c91bd;
+								line-height: 1.5;
+							}
+						}
+						.like-box {
+							padding: 0 0px;
+							margin: 0 10rpx 0 0;
+							color: #c7ab63;
+							display: inline-block;
+							order: 6;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #c7ab63;
+								line-height: 1.5;
+							}
+							.text {
+								color: #c7ab63;
+								line-height: 1.5;
+							}
+						}
+						.collect-box {
+							padding: 0 0px;
+							margin: 0 10rpx 0 0;
+							color: #82daa2;
+							display: inline-block;
+							order: 5;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #82daa2;
+								line-height: 1.5;
+							}
+							.text {
+								color: #82daa2;
+								line-height: 1.5;
+							}
+						}
+						.view-box {
+							padding: 0 0px;
+							margin: 0 10rpx 0 0;
+							color: #42caa1;
+							display: inline-block;
+							order: 8;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #42caa1;
+								line-height: 1.5;
+							}
+							.text {
+								color: #42caa1;
+								line-height: 1.5;
+							}
+						}
+					}
+				}
+			}
+		}
+		.home-list-box {
+			padding: 0 24rpx;
+			margin: 40rpx auto;
+			background: none;
+			width: 100%;
+			order: 3;
+			.home-list-title-box {
+				padding: 20rpx 20rpx 20rpx 100rpx;
+				margin: 0 0 0px;
+				background: url(http://codegen.caihongy.cn/20251202/ce66c757576b4766a36d35a8a375d7ee.png) no-repeat 20rpx center,#fff;
+				font-weight: 600;
+				display: flex;
+				width: 100%;
+				border-color: #23baf7;
+				border-width: 0 0 0 0px;
+				justify-content: space-between;
+				position: relative;
+				border-style: solid;
+				text-align: left;
+				.home-list-title {
+					color: #1ccb96;
+					font-size: 44rpx;
+				}
+				.home-list-more-box {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					.more-text {
+						color: #1ccb96;
+						font-size: 30rpx;
+					}
+					.iconfont {
+						color: #1ccb96;
+						font-weight: 500;
+						font-size: 28rpx;
+					}
+				}
+			}
+			.list3 {
+				padding: 20rpx;
+				margin: 0;
+				background: #fff;
+				width: 100%;
+				height: auto;
+				.list-item {
+					border: 2rpx solid #1ccb9650;
+					padding: 20rpx;
+					margin: 0 0 20rpx 0;
+					color: #999;
+					display: flex;
+					font-size: 28rpx;
+					flex-wrap: wrap;
+					background-color: #fff;
+					border-radius: 0;
+					align-content: center;
+					width: 100%;
+					justify-content: space-between;
+					align-items: center;
+					height: auto;
+					.list-item-image {
+						border-radius: 0px;
+						object-fit: cover;
+						display: block;
+						width: 30%;
+						height: 240rpx;
+					}
+					.list-item-body {
+						padding: 0;
+						margin: 0;
+						align-content: center;
+						display: flex;
+						width: 70%;
+						align-items: center;
+						flex-wrap: wrap;
+						height: auto;
+						.list-item-title {
+							padding: 0px 20rpx;
+							overflow: hidden;
+							color: #333;
+							white-space: nowrap;
+							width: 100%;
+							font-size: 28rpx;
+							line-height: 48rpx;
+							text-overflow: ellipsis;
+						}
+						.list-item-price {
+							padding: 0 20rpx;
+							margin: 0;
+							color: #ff0000;
+							width: 100%;
+							font-size: 32rpx;
+							line-height: 48rpx;
+							text-align: left;
+						}
+						.time-box {
+							padding: 0 20rpx;
+							color: #EF7061;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #EF7061;
+								line-height: 1.5;
+							}
+							.text {
+								color: #EF7061;
+								line-height: 1.5;
+							}
+						}
+						.publisher-box {
+							padding: 0 20rpx;
+							color: #3c91bd;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #3c91bd;
+								line-height: 1.5;
+							}
+							.text {
+								color: #3c91bd;
+								line-height: 1.5;
+							}
+						}
+						.like-box {
+							padding: 0 20rpx;
+							color: #bd8b3a;
+							display: inline-block;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #bd8b3a;
+								line-height: 1.5;
+							}
+							.text {
+								color: #bd8b3a;
+								line-height: 1.5;
+							}
+						}
+						.collect-box {
+							padding: 0 20rpx;
+							color: #40bd3a;
+							display: inline-block;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #40bd3a;
+								line-height: 1.5;
+							}
+							.text {
+								color: #40bd3a;
+								line-height: 1.5;
+							}
+						}
+						.view-box {
+							padding: 0 20rpx;
+							color: #3abdbb;
+							display: inline-block;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #3abdbb;
+								line-height: 1.5;
+							}
+							.text {
+								color: #3abdbb;
+								line-height: 1.5;
+							}
+						}
+					}
+				}
+			}
+		}
+		.news-box {
+			border-radius: 20rpx;
+			padding: 0px;
+			margin: 40rpx auto;
+			background: none;
+			display: flex;
+			width: calc(100% - 48rpx);
+			position: relative;
+			flex-wrap: wrap;
+			height: auto;
+			order: 4;
+			.news-title-box {
+				padding: 20rpx 20rpx 20rpx 100rpx;
+				margin: 0 0 0px;
+				background: url(http://codegen.caihongy.cn/20251202/27934a68a8f5485fbf8ff2bc37d8927d.png) no-repeat 20rpx center,#fff;
+				font-weight: 600;
+				display: flex;
+				width: 100%;
+				border-color: #23baf7;
+				border-width: 0 0 0 0px;
+				justify-content: space-between;
+				position: relative;
+				border-style: solid;
+				text-align: left;
+				.news-title {
+					color: #1ccb96;
+					font-size: 44rpx;
+				}
+				.news-more-box {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					.more-text {
+						color: #1ccb96;
+						font-weight: 500;
+						font-size: 28rpx;
+					}
+					.iconfont {
+						color: #1ccb96;
+						font-weight: 500;
+						font-size: 28rpx;
+					}
+				}
+			}
+			.list4 {
+				padding: 20rpx;
+				margin: 0;
+				background: #fff;
+				width: 100%;
+				height: auto;
+				.list-item {
+					border: 2rpx solid #1ccb9650;
+					box-shadow: none;
+					margin: 0 0 20rpx 0;
+					align-content: center;
+					display: flex;
+					width: 100%;
+					justify-content: space-between;
+					align-items: center;
+					flex-wrap: wrap;
+					height: auto;
+					.list-item-body {
+						padding: 0;
+						margin: 0;
+						align-content: center;
+						display: flex;
+						width: 68%;
+						align-items: center;
+						flex-wrap: wrap;
+						height: auto;
+						.list-item-title {
+						padding: 0 20rpx;
+						margin: 0;
+						overflow: hidden;
+						color: #000;
+						white-space: nowrap;
+						width: 100%;
+						font-size: 28rpx;
+						line-height: 48rpx;
+						text-overflow: ellipsis;
+						}
+						.desc {
+						padding: 0 20rpx 0 20rpx;
+						margin: 0;
+						overflow: hidden;
+						color: #666;
+						white-space: nowrap;
+						width: 100%;
+						font-size: 28rpx;
+						line-height: 1.5;
+						text-overflow: ellipsis;
+						}
+						.time-box {
+							padding: 0 20rpx;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #EF7061;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+							.text {
+								color: #EF7061;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+						}
+						.publisher-box {
+							padding: 0 20rpx;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #3c91bd;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+							.text {
+								color: #3c91bd;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+						}
+						.like-box {
+							padding: 0 20rpx;
+							display: inline-block;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #bd8b3a;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+							.text {
+								color: #bd8b3a;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+						}
+						.collect-box {
+							padding: 0 20rpx;
+							display: inline-block;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #40bd3a;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+							.text {
+								color: #40bd3a;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+						}
+						.view-box {
+							padding: 0 20rpx;
+							display: inline-block;
+							.iconfont {
+								margin: 0 4rpx 0 0;
+								color: #42caa1;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+							.text {
+								color: #42caa1;
+								font-size: 24rpx;
+								line-height: 1.5;
+							}
+						}
+					}
+					.list-item-image {
+						object-fit: cover;
+						display: block;
+						width: 30%;
+						height: 220rpx;
+					}
+				}
+			}
+		}
+		.scrollTop {
+			border-radius: 50%;
+			box-shadow: 0 8rpx 16rpx rgba(0,0,0,.3);
+			z-index: 9999;
+			bottom: 20%;
+			background: #ff000030;
+			width: 60rpx;
+			line-height: 60rpx;
+			position: fixed;
+			right: 20rpx;
+			text-align: center;
+			height: 60rpx;
+			.iconfont {
+				color: #fff;
+			}
+		}
+	}
+}

@@ -1,0 +1,47 @@
+  
+
+<view class="content">
+	<view class="add-box" wx:if="{{showType==1}}">
+		<form class="add-form">
+			<view class="list-item">
+				<view class="label">商家账号</view>
+				<input class="inp" disabled="{{ro.shangjiazhanghao}}" value="{{ruleForm.shangjiazhanghao}}" placeholder="商家账号"  type="text" bindinput="bindKeyInput" data-name="shangjiazhanghao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">密码</view>
+				<input class="inp" disabled="{{ro.mima}}" value="{{ruleForm.mima}}" placeholder="密码"  type="text" bindinput="bindKeyInput" data-name="mima"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">商家名称</view>
+				<input class="inp" disabled="{{ro.shangjiamingcheng}}" value="{{ruleForm.shangjiamingcheng}}" placeholder="商家名称"  type="text" bindinput="bindKeyInput" data-name="shangjiamingcheng"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">负责人</view>
+				<input class="inp" disabled="{{ro.fuzeren}}" value="{{ruleForm.fuzeren}}" placeholder="负责人"  type="text" bindinput="bindKeyInput" data-name="fuzeren"></input>
+			</view>
+			<view class="list-item" bindtap="uploadTap" data-mediatype="video"
+				data-columnname="zizhicailiao">
+				<view class="label">资质材料</view>
+				<video style="width: 200px;height: 100px;" show-center-play-btn="{{false}}" show-play-btn="{{false}}" show-fullscreen-btn="{{false}}" wx:if="{{ruleForm.zizhicailiao}}" src="{{baseurl+ruleForm.zizhicailiao}}" />
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item"
+				bindtap="uploadTap" data-mediatype="image"
+				data-columnname="touxiang">
+				<view class="label">头像</view>
+				<image class="upload-img" wx:if="{{ruleForm.touxiang}}" src="{{baseurl+ruleForm.touxiang}}" mode="aspectFill"></image>
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item">
+				<view class="label">商家电话</view>
+				<input class="inp" disabled="{{ro.shangjiadianhua}}" value="{{ruleForm.shangjiadianhua}}" placeholder="商家电话"  type="text" bindinput="bindKeyInput" data-name="shangjiadianhua"></input>
+			</view>
+         
+			
+			<view class="btn-box" >
+				<button  bindtap="beforeSubmit" class="btn-confirm">提交</button>
+			</view>
+		</form>
+
+	</view>
+</view>

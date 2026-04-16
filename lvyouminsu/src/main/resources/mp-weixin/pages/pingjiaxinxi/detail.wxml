@@ -1,0 +1,94 @@
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="detail-container">
+		<swiper class="detail-swiper-box" 
+			indicator-dots="{{false}}" autoplay="{{false}}" 
+			circular="{{false}}" 
+			indicator-active-color="#000000" 
+			indicator-color="rgba(0, 0, 0, .3)" duration="{{500}}" 
+			interval="{{5000}}" vertical="{{false}}">
+			<swiper-item class="swiper-item" wx:for="{{swiperList}}" wx:key="index" wx:for-item="swiper">
+				<image wx:if="{{format.preHttp(swiper)}}" src="{{swiper}}" bindtap="imgView" data-url="{{swiper}}"></image>
+				<image wx:else src="{{baseurl+swiper}}" bindtap="imgView" data-url="{{baseurl + swiper}}"></image>
+			</swiper-item>
+		</swiper>
+		<view class="detail-content">
+
+			<view class="detail-list-item">
+				<view class="label">民宿名称：</view>
+				<view class="text" >{{detail.minsumingcheng}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">商家名称：</view>
+				<view class="text" >{{detail.shangjiamingcheng}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">房间类型：</view>
+				<view class="text" >{{detail.fangjianleixing}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">评分：</view>
+				<view class="text" >{{detail.pingfen}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">民宿编号：</view>
+				<view class="text" >{{detail.minsubianhao}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">商家账号：</view>
+				<view class="text" >{{detail.shangjiazhanghao}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">账号：</view>
+				<view class="text" >{{detail.zhanghao}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">姓名：</view>
+				<view class="text" >{{detail.xingming}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">手机：</view>
+				<view class="text" >{{detail.shouji}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">评价时间：</view>
+				<view class="text" >{{detail.pingjiashijian}}</view>
+			</view>
+
+
+
+			<view class="detail-list-item">
+				<view class="label">评价内容：</view>
+				<view class="text">{{detail.pingjianeirong}}</view>
+			</view>
+
+			<view wx:if="{{userid}}" class="detail-list-item">
+				<view class="label">回复内容</view>
+				<view class="text">{{detail.shhf||''}}</view>
+			</view>
+
+
+
+
+			<view class="bottom-content bg-white button-box">
+
+				<button wx:if="{{format.authChange(isAuth,'审核')}}" bindtap="onSHTap" class="shen-btn">回复</button>
+			</view>
+		</view>
+	</view>
+	<view class="scrollTop" wx:if="{{scrollTop>200}}" bindtap="scrollTopClick">
+		<span class="icon iconfont icon-jiantou07"></span>
+	</view>
+	<!-- 确认完成弹窗 -->
+	<w-popup showPopup="{{sfshPopup}}" type="center" bind:cancel="onCloseWinTap" maskClick="{{true}}">
+		<form class="popup-form" style="background: #fff;width: 300px;display: block;border-radius: 10px;padding: 20px;text-align: center;">
+			<view class="">
+				<textarea bindinput="shhfKeyInput" style="width: 200px;" value="{{detail.shhf}}" placeholder="回复内容"></textarea>
+			</view>
+			<view class="btn-content" style="display: flex;width: 100%;justify-content: space-around;">
+				<button style="margin: 0 10px;font-size: 13px;height: 30px;line-height: 30px;padding: 0 20px;" bindtap="onCloseWinTap" class="cu-btn bg-cyan">取消</button>
+				<button style="margin: 0 10px;font-size: 13px;height: 30px;line-height: 30px;padding: 0 20px;" bindtap="onFinishTap" class="cu-btn bg-red">确认</button>
+			</view>
+		</form>
+	</w-popup>
+</view>

@@ -1,0 +1,49 @@
+  
+
+<view class="content">
+	<view class="add-box" wx:if="{{showType==1}}">
+		<form class="add-form">
+			<view class="list-item">
+				<view class="label">用户ID</view>
+				<input class="inp" disabled="{{ro.uid}}" value="{{ruleForm.uid}}" placeholder="用户ID"  type="text" bindinput="bindKeyInput" data-name="uid"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">好友用户ID</view>
+				<input class="inp" disabled="{{ro.fid}}" value="{{ruleForm.fid}}" placeholder="好友用户ID"  type="text" bindinput="bindKeyInput" data-name="fid"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">名称</view>
+				<input class="inp" disabled="{{ro.name}}" value="{{ruleForm.name}}" placeholder="名称"  type="text" bindinput="bindKeyInput" data-name="name"></input>
+			</view>
+			<view class="list-item"
+				bindtap="uploadTap" data-mediatype="image"
+				data-columnname="picture">
+				<view class="label">图片</view>
+				<image class="upload-img" wx:if="{{ruleForm.picture}}" src="{{baseurl+ruleForm.picture}}" mode="aspectFill"></image>
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item">
+				<view class="label">角色</view>
+				<input class="inp" disabled="{{ro.role}}" value="{{ruleForm.role}}" placeholder="角色"  type="text" bindinput="bindKeyInput" data-name="role"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">表名</view>
+				<input class="inp" disabled="{{ro.tablename}}" value="{{ruleForm.tablename}}" placeholder="表名"  type="text" bindinput="bindKeyInput" data-name="tablename"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">别名</view>
+				<input class="inp" disabled="{{ro.alias}}" value="{{ruleForm.alias}}" placeholder="别名"  type="text" bindinput="bindKeyInput" data-name="alias"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">类型(0:好友申请，1:好友，2:消息)</view>
+				<input class="inp" disabled="{{ro.type}}" value="{{ruleForm.type}}" placeholder="类型(0:好友申请，1:好友，2:消息)" type="number" bindinput="bindKeyInput" data-name="type"></input>
+			</view>
+        
+			
+			<view class="btn-box" >
+				<button  bindtap="beforeSubmit" class="btn-confirm">提交</button>
+			</view>
+		</form>
+
+	</view>
+</view>

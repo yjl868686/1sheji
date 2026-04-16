@@ -1,0 +1,64 @@
+
+<view class="content">
+	<view class="userinfo-box">
+		<view class="userinfo-form">
+			<view class="list-item" wx:if="{{tableName=='yonghu'}}">
+				<view class="label">账号</view>
+				<input class="inp-view" disabled="{{ro.zhanghao}}"  value="{{ruleForm.zhanghao}}" placeholder="账号" bindinput="bindKeyInput" data-name="zhanghao"></input>
+			</view>
+			<view class="list-item"
+				wx:if="{{tableName=='yonghu'}}" bindtap="uploadTap" data-mediatype="image"
+				data-tablename="yonghu" data-columnname="touxiang">
+				<view class="label">头像</view>
+				<image class="img-btn" wx:if="{{ruleForm.touxiang}}" src="{{baseurl+ruleForm.touxiang}}" mode=""></image>
+				<image class="img-btn" wx:else src="../../static/upload.png" mode=""></image>
+			</view>
+			<view class="list-item" wx:if="{{tableName=='yonghu'}}">
+				<view class="label">姓名</view>
+				<input class="inp-view" disabled="{{ro.xingming}}"  value="{{ruleForm.xingming}}" placeholder="姓名" bindinput="bindKeyInput" data-name="xingming"></input>
+			</view>
+			<view class="list-item" wx:if="{{tableName=='yonghu'}}">
+				<view class="label">性别</view>
+				<picker class="picker-box" disabled="{{ro.xingbie}}" bindchange="selChange" data-tablename="yonghu" data-columnname="xingbie" value="{{yonghuxingbieIndex}}" range="{{yonghuxingbieOptions}}">
+					<view class="picker-view">{{ruleForm.xingbie?ruleForm.xingbie:"请选择性别"}}</view>
+				</picker>
+			</view>
+			<view class="list-item" wx:if="{{tableName=='yonghu'}}">
+				<view class="label">手机</view>
+				<input class="inp-view" disabled="{{ro.shouji}}"  value="{{ruleForm.shouji}}" placeholder="手机" bindinput="bindKeyInput" data-name="shouji"></input>
+			</view>
+			<view class="list-item" wx:if="{{tableName=='yonghu'}}">
+				<view class="label">年龄</view>
+				<input class="inp-view" disabled="{{ro.nianling}}"  value="{{ruleForm.nianling}}" placeholder="年龄" bindinput="bindKeyInput" data-name="nianling"></input>
+			</view>
+			<view class="list-item" wx:if="{{tableName=='shangjia'}}">
+				<view class="label">商家账号</view>
+				<input class="inp-view" disabled="{{ro.shangjiazhanghao}}"  value="{{ruleForm.shangjiazhanghao}}" placeholder="商家账号" bindinput="bindKeyInput" data-name="shangjiazhanghao"></input>
+			</view>
+			<view class="list-item" wx:if="{{tableName=='shangjia'}}">
+				<view class="label">商家名称</view>
+				<input class="inp-view" disabled="{{ro.shangjiamingcheng}}"  value="{{ruleForm.shangjiamingcheng}}" placeholder="商家名称" bindinput="bindKeyInput" data-name="shangjiamingcheng"></input>
+			</view>
+			<view class="list-item" wx:if="{{tableName=='shangjia'}}">
+				<view class="label">负责人</view>
+				<input class="inp-view" disabled="{{ro.fuzeren}}"  value="{{ruleForm.fuzeren}}" placeholder="负责人" bindinput="bindKeyInput" data-name="fuzeren"></input>
+			</view>
+			
+			<view class="list-item"
+				wx:if="{{tableName=='shangjia'}}" bindtap="uploadTap" data-mediatype="image"
+				data-tablename="shangjia" data-columnname="touxiang">
+				<view class="label">头像</view>
+				<image class="img-btn" wx:if="{{ruleForm.touxiang}}" src="{{baseurl+ruleForm.touxiang}}" mode=""></image>
+				<image class="img-btn" wx:else src="../../static/upload.png" mode=""></image>
+			</view>
+			<view class="list-item" wx:if="{{tableName=='shangjia'}}">
+				<view class="label">商家电话</view>
+				<input class="inp-view" disabled="{{ro.shangjiadianhua}}"  value="{{ruleForm.shangjiadianhua}}" placeholder="商家电话" bindinput="bindKeyInput" data-name="shangjiadianhua"></input>
+			</view>
+			<view class="btn-box">
+				<button bindtap="update" class="btn-update">保存</button>
+				<button bindtap="logout" class="btn-exit">退出登录</button>
+			</view>
+		</view>
+	</view>
+</view>

@@ -1,0 +1,33 @@
+<view class="content">
+	<view class="login-box" style="backgroundImage: {{indexBgUrl}}">
+		<view class="login-form">
+			<image class="login-img" src="{{indexLogoUrl}}" mode="aspectFill"></image>
+			<view wx:if="{{loginType==1}}" class="login-form-item">
+				<view class="login-form-label">账号：</view>
+				<input value="{{username}}" type="text" class="login-form-inp" data-name="username" bindinput="bindKeyInput" placeholder="请输入账号" />
+			</view>
+			<view wx:if="{{loginType==1}}" class="login-form-item">
+				<view class="login-form-label">密码：</view>
+				<input value="{{password}}" password class="login-form-inp" data-name="password" bindinput="bindKeyInput" placeholder="请输入密码" />
+			</view>
+			<view class="login-form-picker" wx:if="{{roleNum>1&&loginType<=2}}">
+				<view class="login-form-label">用户类型：</view>
+				<picker class="picker-box" bindchange="optionsChange" value="{{index}}" range="{{options}}">
+					<view>{{options[index]}}</view>
+				</picker>
+			</view>
+			
+
+			
+			<button wx:if="{{loginType==1||loginType==3||loginType==4}}" class="login-btn-submit" bindtap="onLoginTap" type="primary">登录</button>
+			<button wx:if="{{loginType==2}}" class="login-btn-submit" bindtap="onFaceLoginTap" type="primary">人脸识别登录</button>
+			<view class="register-box">
+				<view class="register-btn" bindtap="onRegisterTap" data-role="yonghu">注册用户</view>
+			</view>
+			
+			<view class="idea1">idea1</view>
+			<view class="idea2">idea2</view>
+			<view class="idea3">idea3</view>
+		</view>
+	</view>
+</view>

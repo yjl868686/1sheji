@@ -1,0 +1,72 @@
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="detail-container">
+		<swiper class="detail-swiper-box" 
+			indicator-dots="{{false}}" autoplay="{{false}}" 
+			circular="{{false}}" 
+			indicator-active-color="#000000" 
+			indicator-color="rgba(0, 0, 0, .3)" duration="{{500}}" 
+			interval="{{5000}}" vertical="{{false}}">
+			<swiper-item class="swiper-item" wx:for="{{swiperList}}" wx:key="index" wx:for-item="swiper">
+				<image wx:if="{{format.preHttp(swiper)}}" src="{{swiper}}" bindtap="imgView" data-url="{{swiper}}"></image>
+				<image wx:else src="{{baseurl+swiper}}" bindtap="imgView" data-url="{{baseurl + swiper}}"></image>
+			</swiper-item>
+		</swiper>
+		<view class="detail-content">
+			<view class="list-item-price">
+				<view class="collect-active-box" wx:if="{{storeupFlag==1}}" bindtap="shoucang">
+					<text class="icon iconfont icon-shoucang12"></text>
+					<text class="text">已收藏</text>
+				</view>
+				<view class="collect-box" wx:if="{{storeupFlag==0}}" bindtap="shoucang">
+					<text class="icon iconfont icon-shoucang10"></text>
+					<text class="text">收藏</text>
+				</view>
+			</view>
+
+			<view class="detail-list-item">
+				<view class="label">标题：</view>
+				<view class="text" >{{detail.title}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">发布人：</view>
+				<view class="text" >{{detail.name}}</view>
+			</view>
+			<view class="detail-img-item">
+				<image wx:if="{{detail.headportrait}}" src="{{baseurl+detail.headportrait}}"></image>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">分类名称：</view>
+				<view class="text" >{{detail.typename}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">收藏数：</view>
+				<view class="text" >{{detail.storeupnum}}</view>
+			</view>
+
+
+
+			<view class="detail-list-item">
+				<view class="label">简介：</view>
+				<view class="text">{{detail.introduction}}</view>
+			</view>
+
+
+			<view class="detail-rich-item">
+				<view class="label">内容：</view>
+				<view class="rich-text">
+					<rich-text nodes="{{detail.content}}"></rich-text>
+				</view>
+			</view>
+
+
+
+			<view class="bottom-content bg-white button-box">
+
+			</view>
+		</view>
+	</view>
+	<view class="scrollTop" wx:if="{{scrollTop>200}}" bindtap="scrollTopClick">
+		<span class="icon iconfont icon-jiantou07"></span>
+	</view>
+</view>

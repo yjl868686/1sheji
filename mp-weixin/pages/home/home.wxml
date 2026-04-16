@@ -1,0 +1,111 @@
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="home-box">
+		<view class="list-swiper-4" bind:touchstart="touchStart" bind:touchmove="touchMove" bind:touchend="touchEnd">
+			<view class="item animate__animated {{prevNumList4 == index  ? 'animate__zoomOut' : (numList4 == index  ? 'animate__zoomIn' : '')}}"
+				wx:for="{{swiperList}}" wx:key="index" wx:if="{{numList4 == index}}">
+				<image class="swiper-img" mode="aspectFill" src="{{baseurl+item.img}}" bindtap="onSwiperTap" data-swiper="{{item}}"></image>
+				<view class="swiper-title">{{ item.title }}</view>
+			</view>
+			<view class="animate__navigation">
+				<block wx:for="{{swiperList}}" wx:key="index">
+					<text class="navigation-item active" wx:if="{{numList4 == index}}"></text>
+					<text class="navigation-item" wx:if="{{numList4 != index}}"></text>
+				</block>
+			</view>
+		</view>
+		<view class="menu_view">
+			<block wx:for="{{menuList}}" wx:key="index1" wx:for-item="item" wx:for-index="index1">
+				<block wx:if="{{index1==0}}" wx:key="index" wx:for="{{item.frontMenu}}" wx:for-item="menu" wx:for-index="index">
+					<block wx:key="sort" wx:for="{{menu.child}}" wx:for-item="child" wx:for-index="sort">
+						<block wx:key="sort2" wx:for="{{child.buttons}}" wx:for-item="button" wx:for-index="sort2">
+							<view class="menu-item" wx:if="{{button=='查看' && child.tableName!='yifahuodingdan' && child.tableName!='yituikuandingdan' &&child.tableName!='yiquxiaodingdan' && child.tableName!='weizhifudingdan' && child.tableName!='yizhifudingdan' && child.tableName!='yiwanchengdingdan' }}" bindtap="onPageTap2" data-tablename="{{child.tableName}}">
+								<view class="iconarr {{child.appFrontIcon}}" style="color:{{menuColor[index]}}"></view>
+								
+								<view class="text">{{format.nameChange(child.menu,'列表')}}</view>
+							</view>
+						</block>
+					</block>
+				</block>
+			</block>
+		</view>
+		<!-- 商品推荐 -->
+		<view class="listBox recommend recommend-box">
+			<view class="recommend-title-box">
+				<view class="recommend-title">民宿信息推荐</view>
+				<view class="recommend-more-box" bindtap="onPageTap2" data-tablename="minsuxinxi">
+					<text class="more-text">更多</text>
+					<text class="icon iconfont icon-gengduo1"></text>
+				</view>
+			</view>
+			<!-- 样式3 -->
+			<view class="list-box style3 list3">
+				<view bindtap="onDetailTap" data-tablename="minsuxinxi" data-id="{{product.id}}" wx:for="{{minsuxinxilist}}" wx:for-item="product" wx:for-index="index" wx:key="index" class="list-item">
+					<image class="list-item-image" mode="aspectFill" wx:if="{{format.preHttp(product.tupian)}}" src="{{product.tupian}}"></image>
+					<image class="list-item-image" mode="aspectFill" wx:else src="{{product.tupian?baseurl+product.tupian:''}}"></image>
+					<view class="list-item-body">
+						<view class="list-item-title">{{product.minsumingcheng}}</view>
+						<view class="list-item-title">{{product.fangjianleixing}}</view>
+						<view class="list-item-title">{{product.minsuweizhi}}</view>
+						<view class="list-item-title">房间状态:{{product.fangjianzhuangtai}}</view>
+						<view class="time-box">
+							<text class="icon iconfont icon-shijian21"></text>
+							<text class="text">{{format.formatDate(product.addtime,'-')}}</text>
+						</view>
+						<view class="publisher-box">
+							<text class="icon iconfont icon-geren16"></text>
+							<text class="text">{{product.shangjiazhanghao}}</text>
+						</view>
+						<view class="collect-box">
+							<text class="icon iconfont icon-shoucang10"></text>
+							<text class="text">{{product.storeupnum}}</text>
+						</view>
+						<view class="view-box">
+							<text class="icon iconfont icon-chakan2"></text>
+							<text class="text">{{product.clicknum}}</text>
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+		<!-- 商品推荐 -->
+		<!-- 商品列表 -->
+		<!-- 商品列表 -->
+		<!-- 新闻资讯 -->
+		<view class="listBox news news-box">
+			<view class="news-title-box">
+				<view class="news-title">公告资讯</view>
+				<view class="news-more-box" bindtap="onPageTap2" data-tablename="news">
+				  <text class="more-text">更多</text>
+				  <text class="icon iconfont icon-gengduo1"></text>
+				</view>
+			</view>
+			<!-- 样式4 -->
+			<view class="news-box1 list4">
+				<view bindtap="onNewsDetailTap" data-id="{{item.id}}" wx:for="{{news}}" wx:key="index" class="list-item">
+					<view class="list-item-body">
+						<view class="list-item-title">{{item.title}}</view>
+						<view class="desc">{{item.introduction}}</view>
+						<view class="time-box">
+							<text class="icon iconfont icon-shijian21"></text>
+							<text class="text">{{format.formatDate(item.addtime,'-')}}</text>
+						</view>
+						<view class="publisher-box">
+							<text class="icon iconfont icon-geren16"></text>
+							<text class="text">{{item.name}}</text>
+						</view>
+						<view class="collect-box">
+							<text class="icon iconfont icon-shoucang10"></text>
+							<text class="text">{{item.storeupnum}}</text>
+						</view>
+					</view>
+					<image mode="aspectFill" class="list-item-image" src="{{baseurl+item.picture}}"></image>
+				</view>
+			</view>
+		</view>
+		<!-- 新闻资讯 -->
+		<view class="scrollTop" wx:if="{{scrollTop>200}}" bindtap="scrollTopClick">
+			<span class="icon iconfont icon-jiantou07"></span>
+		</view>
+	</view>
+</view>

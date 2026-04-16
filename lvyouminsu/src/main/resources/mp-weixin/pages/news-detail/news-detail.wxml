@@ -1,0 +1,36 @@
+<view class="newsdetail-box">
+	<view class="newsdetail-title">{{detail.title}}</view>
+	
+	<view class="newsdetail-info">
+		<view class="newsdetail-info-time">
+			<text class="icon iconfont icon-shijian21"></text>
+			<text class="text">发布时间：{{detail.addtime}}</text>
+		</view>
+		<view class="newsdetail-info-publisher">
+			<text class="icon iconfont icon-geren16"></text>
+			<text class="text">{{detail.name}}</text>
+		</view>
+		<view class="newsdetail-info-collect">
+			<text class="icon iconfont icon-shoucang10"></text>
+			<text class="text">{{detail.storeupnum}}</text>
+		</view>
+	</view>
+	<view class="newsdetail-operate-box">
+		<view class="newsdetail-collect-box" bindtap="collectClick">
+			<text class="icon iconfont {{collectType?'icon-shoucang10':'icon-shoucang10'}}"></text>
+			<text class="text">{{collectType?'已':''}}收藏</text>
+		</view>
+	</view>
+	
+	<view class="content">
+		<rich-text class="ql-snow ql-editor" nodes="{{detail.content}}"></rich-text>
+	</view>
+	
+	<div class="newsdetail-option-box">
+		<div class="newsdetail-option-prev" bindtap="prepDetailClick">上一篇：prev</div>
+		<div class="newsdetail-option-next" bindtap="nextDetailClick">下一篇：next</div>
+	</div>
+	
+
+
+</view>

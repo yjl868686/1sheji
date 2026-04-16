@@ -1,0 +1,64 @@
+<wxs src="../../utils/format.wxs" module="format" />
+<view>
+	<view class="content">
+		<view class="list-box">
+			<view class="cu-bar bg-white list-search-box">
+				<view  class="search-form round">
+					<text class="icon iconfont icon-fangdajing07"></text>
+					<input placeholder-style="color: #999" value="{{searchForm.title}}" bindinput="searchKeyInput" data-name="title" type="text" placeholder="标题" ></input>
+				</view>
+				<button bindtap="search" class="cu-btn shadow-blur round search-btn">搜索</button>
+			</view>
+			<view class="sort-box">
+				<view class="sort-time-item" bindtap="sortClick" data-name="addtime">
+					<text class="text">按日期</text>
+					<text wx:if="{{listSort!='addtime'}}" class="icon iconfont icon-shijian18"></text>
+					<text wx:elif="{{listSort=='addtime'&&listOrder=='asc'}}" class="icon iconfont icon-shijian18"></text>
+					<text wx:elif="{{listSort=='addtime'&&listOrder=='desc'}}" class="icon iconfont icon-shijian18"></text>
+				</view>
+			</view>
+			<view class="list-box1">
+				<scroll-view scroll-x="true" class="category-one">
+					<view class="tab {{categoryName === item.typename ? 'active' : ''}}" wx:for="{{categoryList}}" wx:key="index" bindtap="categoryClick" data-name="{{item.typename}}">{{item.typename}}</view>
+				</scroll-view>
+				<!-- 样式1 -->
+				<view class="news-box1">
+					<view bindtap="onDetailTap" data-item="{{item}}" wx:for="{{list}}" wx:key="index" class="list-item">
+						<view class="list-item-body">
+							<view class="list-item-title">{{item.title}}</view>
+							<view class="desc">{{item.introduction}}</view>
+							<view class="time-box">
+								<text class="icon iconfont icon-shijian21"></text>
+								<text class="text">{{format.formatDate(item.addtime,'-')}}</text>
+							</view>
+							<view class="publisher-box">
+								<text class="icon iconfont icon-geren16"></text>
+								<text class="text">{{item.name}}</text>
+							</view>
+						</view>
+						<image mode="aspectFill" class="list-item-image" src="{{baseurl+item.picture}}"></image>
+					</view>
+				</view>
+		
+			</view>
+			<button class="screen-btn" bindtap="screenBoxShowClick" data-name="1">筛</button>
+			<button wx:if="{{format.authChange(isAuth,'新增')}}" class="add-btn" bindtap="onAddTap">新增</button>
+		</view>
+		<view class="screenBoxBg" wx:if="{{screenBoxShow}}" bindtap="screenBoxShowClick" data-name="0"></view>
+		<view class="screenBox {{screenBoxShow?'screenBoxActive':''}}">
+			<view class="custom-box" >
+				<view class="label">分类名称</view>
+				<view class="custom-item">
+					<view bindtap="typenameChange" data-name="{{item}}" wx:for="{{typenameOptions}}" wx:key="index" class="screenTab {{searchForm.typename==item?'screenTabActive':''}}">{{item}}</view>
+				</view>
+			</view>
+			<view class="btn-box">
+				<div class="reset" bindtap="screenReset">重置</div>
+				<div class="confirm" bindtap="screenConfirm">搜索</div>
+			</view>
+		</view>
+	</view>
+	<view class="scrollTop" wx:if="{{scrollTop>200}}" bindtap="scrollTopClick">
+		<span class="icon iconfont icon-jiantou07"></span>
+	</view>
+</view>

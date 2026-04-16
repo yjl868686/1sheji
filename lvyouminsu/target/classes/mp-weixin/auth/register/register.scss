@@ -1,0 +1,182 @@
+.content{ 
+	min-height: 100vh;
+	box-sizing: border-box;
+}
+.register-box{
+	padding: 24rpx;
+	align-content: center;
+	background: url(http://codegen.caihongy.cn/20251205/35b6d7e2066e4b9c943670d1e29b86d6.jpg) no-repeat center top / 100% 100%,#fff;
+	display: flex;
+	width: 100%;
+	min-height: 100vh;
+	align-items: center;
+	flex-wrap: wrap;
+	height: auto;
+	.register-form {
+		border: 0px solid #ffffff;
+		border-radius: 20rpx;
+		padding: 48rpx 48rpx 24rpx 48rpx;
+		margin: 0;
+		background: none;
+		display: block;
+		width: 100%;
+		position: relative;
+		text-align: center;
+		height: auto;
+		.register-img {
+			border-radius: 8rpx;
+			margin: 0 auto 24rpx auto;
+			top: -220rpx;
+			left: 40%;
+			display: none;
+			width: 160rpx;
+			position: absolute;
+			height: 160rpx;
+		}
+		.register-item {
+			border: 2rpx solid #1ccb96;
+			border-radius: 20rpx;
+			margin: 0 0 40rpx 0;
+			background: #ffffff80;
+			display: flex;
+			width: 100%;
+			align-items: center;
+			height: auto;
+			.label {
+				border-radius: 20rpx;
+				color: #1ccb96;
+				background: none;
+				width: auto;
+				font-size: 28rpx;
+				line-height: 60rpx;
+				text-align: center;
+				min-width: 160rpx;
+			}
+			.picker-box {
+				border: 0px solid #1ccb96;
+				border-radius: 20rpx;
+				margin: 0;
+				background: none;
+				display: flex;
+				width: 100%;
+				align-items: center;
+				height: auto;
+				.picker-input {
+					border: 0px solid #23baf7;
+					border-radius: 20rpx;
+					padding: 0 20rpx;
+					color: #666;
+					flex: 1;
+					background: none;
+					font-size: 28rpx;
+					line-height: 80rpx;
+					text-align: left;
+					height: 80rpx;
+				}
+			}
+			.input {
+				border: 0px solid #23baf7;
+				border-radius: 20rpx;
+				padding: 0px 24rpx;
+				margin: 0px;
+				color: #333;
+				flex: 1;
+				background: none;
+				font-size: 28rpx;
+				line-height: 80rpx;
+				text-align: left;
+				height: 80rpx;
+			}
+			.avator {
+				border-radius: 8rpx;
+				margin: 0px 0 0 10rpx;
+				object-fit: cover;
+				display: block;
+				width: 120rpx;
+				height: 80rpx;
+			}
+			.textarea {
+			}
+			.editor {
+				border: 0px solid #efefef;
+				width: 100%;
+				font-size: 30rpx;
+				min-height: 300rpx;
+				height: auto;
+			}
+		}
+		.register-code-item {
+			border: 2rpx solid #1ccb96;
+			border-radius: 20rpx;
+			margin: 0 0 40rpx 0;
+			background: #ffffff80;
+			display: flex;
+			width: 100%;
+			align-items: center;
+			height: auto;
+			.input {
+				border: 0px solid #23baf7;
+				border-radius: 20rpx 0 0 20rpx;
+				padding: 0 24rpx 0 24rpx;
+				margin: 0;
+				color: #333;
+				background: none;
+				flex: 1;
+				width: 65%;
+				font-size: 28rpx;
+				line-height: 80rpx;
+				text-align: left;
+				height: 80rpx;
+			}
+			.code-btn {
+				border: 0px solid #dddddd;
+				padding: 0px;
+				margin: 0px;
+				color: #fff;
+				white-space: nowrap;
+				display: flex;
+				font-size: 26rpx;
+				line-height: 80rpx;
+				border-radius: 20rpx;
+				background: #1ccb96;
+				width: 180rpx;
+				justify-content: center;
+				border-width: 0px 0px 0px 0;
+				align-items: center;
+				height: 80rpx;
+			}
+		}
+		.btn-submit {
+			border: 0;
+			border-radius: 20rpx;
+			padding: 0 40rpx;
+			margin: 24rpx 0 24rpx 0;
+			color: #fff;
+			background: #1ccb96;
+			display: inline-block;
+			width: 100%;
+			font-size: 36rpx;
+			line-height: 88rpx;
+			min-width: 200rpx;
+			height: 88rpx;
+		}
+		.idea1 {
+			background: red;
+			display: none;
+			width: 100%;
+			height: 80rpx;
+		}
+		.idea2 {
+			background: red;
+			display: none;
+			width: 100%;
+			height: 80rpx;
+		}
+		.idea3 {
+			background: red;
+			display: none;
+			width: 100%;
+			height: 80rpx;
+		}
+	}
+}

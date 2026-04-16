@@ -1,0 +1,126 @@
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="detail-container">
+		<swiper class="detail-swiper-box" 
+			indicator-dots="{{false}}" autoplay="{{false}}" 
+			circular="{{false}}" 
+			indicator-active-color="#000000" 
+			indicator-color="rgba(0, 0, 0, .3)" duration="{{500}}" 
+			interval="{{5000}}" vertical="{{false}}">
+			<swiper-item class="swiper-item" wx:for="{{swiperList}}" wx:key="index" wx:for-item="swiper">
+				<image wx:if="{{format.preHttp(swiper)}}" src="{{swiper}}" bindtap="imgView" data-url="{{swiper}}"></image>
+				<image wx:else src="{{baseurl+swiper}}" bindtap="imgView" data-url="{{baseurl + swiper}}"></image>
+			</swiper-item>
+		</swiper>
+		<view class="detail-content">
+
+			<view class="detail-list-item">
+				<view class="label">姓名：</view>
+				<view class="text" >{{detail.xingming}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">性别：</view>
+				<view class="text" >{{detail.xingbie}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">账号：</view>
+				<view class="text" >{{detail.zhanghao}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">手机：</view>
+				<view class="text" style="text-decoration: underline" binddtap="callClick" data-phone="{{detail.shouji}}" >{{detail.shouji}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">年龄：</view>
+				<view class="text" >{{detail.nianling}}</view>
+			</view>
+
+
+
+
+			<view wx:if="{{userid}}" class="detail-list-item">
+				<view class="label">审核状态：</view>
+				<view wx:if="{{detail.sfsh=='是'}}" class="text">通过</view>
+				<view wx:if="{{detail.sfsh=='否'}}" class="text">不通过</view>
+				<view wx:if="{{detail.sfsh=='待审核'}}" class="text">待审核</view>
+			</view>
+			<view wx:if="{{userid}}" class="detail-list-item">
+				<view class="label">审核回复</view>
+				<view class="text">{{detail.shhf||''}}</view>
+			</view>
+
+
+
+
+			<view class="bottom-content bg-white button-box">
+
+				<button wx:if="{{format.authChange(isAuth,'审核')}}" bindtap="onSHTap" class="shen-btn">审核</button>
+				<button wx:if="{{format.authChange(isAuth,'私聊')}}" bindtap="chatClick" class="shen-btn">私聊</button>
+			</view>
+		</view>
+	</view>
+	<view class="scrollTop" wx:if="{{scrollTop>200}}" bindtap="scrollTopClick">
+		<span class="icon iconfont icon-jiantou07"></span>
+	</view>
+	<w-popup showPopup="{{chatPopup}}" type="bottom" bind:cancel="clearChat" maskClick="{{true}}">
+		<view class="popup-chat">
+			<scroll-view class="popup-chat-scroll-view" scrollTop="{{chatScrollTop}}" scroll-y="{{true}}">
+				<view class="chat-content" id="chat-content">
+					<block wx:key="index" wx:for="{{chatList}}">
+						<view wx:if="{{item.addtime}}" class="addtime">{{item.addtime}}</view>
+						<view>
+							<view wx:if="{{item.uid==user.id}}" class="right-content">
+								<view wx:if="{{item.format==1}}" class="text-content">{{item.content}}</view>
+								<image class="text-img" wx:elif="{{item.format==2}}" src="{{baseurl + item.content}}" bindtap="preViewImg" data-url="{{baseurl + item.content}}"></image>
+								<video src="{{baseurl + item.content}}" wx:elif="{{item.format==3}}" controls></video>
+								<view wx:elif="{{item.format==5}}" class="voice-content" bindtap="playVoice" data-url="{{baseurl + item.content}}" data-id="{{item.id}}">
+									<text class="voice-icon">{{playingAudioId != item.id ? '🔊' : '⏸'}}</text>
+								</view>
+								<image class="u-avatar" src="{{baseurl + mpic}}" alt=""></image>
+							</view>
+							<view wx:else class="left-content">
+								<image class="u-avatar" src="{{baseurl + fpic}}" alt=""></image>
+								<view wx:if="{{item.format==1}}" class="text-content">{{item.content}}</view>
+								<image class="text-img" wx:elif="{{item.format==2}}" src="{{baseurl + item.content}}" bindtap="preViewImg" data-url="{{baseurl + item.content}}"></image>
+								<video src="{{baseurl + item.content}}" wx:elif="{{item.format==3}}" controls></video>
+								<view wx:elif="{{item.format==5}}" class="voice-content" bindtap="playVoice" data-url="{{baseurl + item.content}}" data-id="{{item.id}}">
+									<text class="voice-icon">{{playingAudioId != item.id ? '🔊' : '⏸'}}</text>
+								</view>
+							</view>
+						</view>
+						<view class="clear-float"></view>
+					</block>
+				</view>
+			</scroll-view>
+			<view class="chat-opera">
+				<input class="chat-inp" bindinput="chatKeyInput" value="{{chatForm.content}}" placeholder="请输入内容" confirm-type="send" bindconfirm="addChat"></input>
+				<view class="chat-opera-btn-box">
+					<button class="send-btn" bindtap="addChat">发送</button>
+					<button class="upload-btn" bindtap="uploadSuccess">上传图片</button>
+					<button class="upload-btn" bindtap="uploadSuccess2">上传视频</button>
+					<button class="voice-btn {{isRecording ? 'recording' : ''}}" bindtouchstart="startRecord" bindtouchend="stopRecord" bindtouchcancel="cancelRecord">
+						{{isRecording ? '录音中(' + recordDuration + 's)' : '语音'}}
+					</button>
+					<button class="close-btn" bindtap="clearChat">返回</button>
+				</view>
+			</view>
+		</view>
+	</w-popup>
+	<!-- 确认完成弹窗 -->
+	<w-popup showPopup="{{sfshPopup}}" type="center" bind:cancel="onCloseWinTap" maskClick="{{true}}">
+		<form class="popup-form" style="background: #fff;width: 300px;display: block;border-radius: 10px;padding: 20px;text-align: center;">
+			<view class=" margin-top" style="border: 1px solid #666;line-height: 30px;border-radius: 5px;margin-bottom: 10px">
+				<picker bindchange="sfshChange" value="{{sfshIndex}}" range="{{sfshOptions}}">
+					<view class="wx-input">{{detail.sfsh?detail.sfsh:'选择审核结果'}}</view>
+				</picker>
+			</view>
+			<view class="" style="border: 1px solid #666;border-radius: 5px;margin-bottom: 10px;text-align: left;padding: 10px">
+				<textarea bindinput="shhfKeyInput" style="width: 200px;" value="{{detail.shhf}}" placeholder="审核回复"></textarea>
+			</view>
+			<view class="btn-content" style="display: flex;width: 100%;justify-content: space-around;">
+				<button style="margin: 0 10px;font-size: 13px;height: 30px;line-height: 30px;padding: 0 20px;" size="mini" type="warn" bindtap="onCloseWinTap" class="cu-btn bg-cyan">取消</button>
+				<button style="margin: 0 10px;font-size: 13px;height: 30px;line-height: 30px;padding: 0 20px;" size="mini" type="primary" bindtap="onFinishTap" class="cu-btn bg-red">确认</button>
+			</view>
+		</form>
+	</w-popup>
+</view>

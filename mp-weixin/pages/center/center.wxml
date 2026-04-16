@@ -1,0 +1,191 @@
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="center-box">
+		<view wx:if="{{user&&user.id}}" bindtap="userinfoClick" class="center-header-box">
+			<view wx:if="{{tableName=='yonghu'}}" class="center-userinfo">
+				<image class="avatar" src="{{user.touxiang?baseurl+user.touxiang:require('../../static/upload.png')}}"></image>
+				<view class="info-box">
+					<view class="info-name">{{user.zhanghao}}<text wx:if="{{user.vip&& user.vip=='是'}}">(VIP)</text></view>
+				</view>
+				
+				<view class="other-info-box">
+					<view class="iphone-box">
+						<span class="label">手机：</span>
+						<span class="text">{{user.shouji}}</span>
+					</view>
+					<view class="integral-box" wx:if="{{user.jf||user.jf==0}}">
+						<span class="label">积分：</span>
+						<span class="text">{{user.jf}}</span>
+					</view>
+				</view>
+				<view class="operate-box">
+					<view class="collect-box">
+						<text class="icon iconfont icon-shoucang10"></text>
+						<text class="text">收藏 {{user.storenum}}</text>
+					</view>
+				</view>
+			</view>
+			<view wx:if="{{tableName=='shangjia'}}" class="center-userinfo">
+				<view class="info-box">
+					<view class="info-name">{{user.shangjiazhanghao}}<text wx:if="{{user.vip&& user.vip=='是'}}">(VIP)</text></view>
+				</view>
+				
+				<view class="other-info-box">
+					<view class="iphone-box">
+						<span class="label">商家电话：</span>
+						<span class="text">{{user.shangjiadianhua}}</span>
+					</view>
+					<view class="integral-box" wx:if="{{user.jf||user.jf==0}}">
+						<span class="label">积分：</span>
+						<span class="text">{{user.jf}}</span>
+					</view>
+				</view>
+				<view class="operate-box">
+					<view class="collect-box">
+						<text class="icon iconfont icon-shoucang10"></text>
+						<text class="text">收藏 {{user.storenum}}</text>
+					</view>
+				</view>
+			</view>
+			<view class="setting-box">
+				<text class="icon iconfont icon-qita6"></text>
+				<text class="text">设置</text>
+			</view>
+		</view>
+		<view wx:else bindtap="loginClick" class="center-header-box">
+			<view class="unLogin-text">登录/注册</view>
+		</view>
+		<view class="center-list">
+				
+			<view class="center-menu-box">
+				<view class="menu-title">
+					<view class="text">我的服务</view>
+				</view>
+				<view class="me-menu-list">
+					<block wx:for="{{menuList}}" wx:key="index1" wx:for-index="index1">
+						<block wx:if="{{role==item.roleName}}" wx:key="index" wx:for="{{item.backMenu}}" wx:for-item="menu">
+							<block wx:key="sort" wx:for="{{menu.child}}" wx:for-item="child" wx:for-index="sort">
+								<view class="me-menu-item" wx:if="{{format.hasBack(child.tableName)}}" bindtap="onPageTap" data-url="{{'../'+child.tableName+'/list?userid='+user.id+'&menuJump='+child.menuJump}}" >
+									<view class="me-menu-icon {{child.appFrontIcon}}" style="color: {{meMenuColor[index]}}"></view>
+									<view class="text">{{child.menu}}</view>
+									<view class="icon iconfont icon-jinru"></view>
+								</view>
+							</block>
+						</block>
+					</block>
+
+
+					<view wx:if="{{hasChatType}}" bindtap="getRecordList" class="me-menu-item" style="position: relative;">
+						<view class="cuIcon-news me-menu-icon" style="color: {{meMenuColor[5]}}"></view>
+						<view class="text">聊天记录</view>
+						<view class="icon iconfont icon-jinru"></view>
+						<view wx:if="{{redNum>0}}" class="redNum">{{redNum}}</view>
+					</view>
+					<view wx:if="{{user&&user.id}}" bindtap="passwordShow" class="me-menu-item">
+						<view class="cuIcon-lock me-menu-icon" style="color: {{meMenuColor[6]}}"></view>
+						<view class="text">修改密码</view>
+						<view class="icon iconfont icon-jinru"></view>
+					</view>
+				</view>
+			</view>
+		</view>
+		<!-- 推荐 -->
+		<view class="center-recommend-box" wx:if="{{recommendList.length}}">
+			<view class="recommend-title">为你推荐</view>
+			<view class="center-recommend-list">
+				<view class="center-recommend-item" wx:for="{{recommendList}}" wx:key="index" bindtap="recommendDetail" data-id="{{item.id}}">
+					<image class="list-item-image" wx:if="{{format.preHttp(item[recommendPicture])}}" :src="item[recommendPicture]"></image>
+					<image class="list-item-image" wx:else :src="item[recommendPicture]?(baseurl + item[recommendPicture].split(',')[0]):''"></image>
+					<view class="list-item-title">{{item[recommendTitle]}}</view>
+					<view class="list-item-time">{{item.addtime}}</view>
+				</view>
+			</view>
+		</view>
+		<view class="kong"></view>
+	</view>
+	<w-popup showPopup="{{updatePasswords}}" type="bottom" bind:cancel="passwordClose" maskClick="{{true}}">
+		<view class="passwordForm">
+			<view style="color: #000;text-align: center;width: 100%;line-height: 2;font-weight: bold;padding: 10px 0;">修改密码</view>
+			<view class="passwordInput">
+				<input password bindinput="psdKeyInput" data-name="mima" placeholder="原密码" />
+			</view>
+			<view class="passwordInput">
+				<input password bindinput="psdKeyInput" data-name="newmima" placeholder="新密码" />
+			</view>
+			<view class="passwordInput">
+				<input password bindinput="psdKeyInput" data-name="newmima1" placeholder="确认密码" />
+			</view>
+			<view class="passwordBtnView">
+				<button class="passwordBtn" bindtap="updatePassword">更新</button>
+			</view>
+		</view>
+	</w-popup>
+	<w-popup showPopup="{{recordPopup}}" type="bottom" bind:cancel="closeRecord" maskClick="{{true}}">
+		<view class="z-box">
+			<view class="section-content" wx:for="{{recordList}}" wx:key="index" bindtap="chatClick" data-item="{{item}}">
+				<view class="section-item">
+					<image src="{{baseurl + item.picture}}" class="section-avatar" alt=""></image>
+					<view class="section-item-right">
+						<view class="uname">{{item.name}}</view>
+						<view class="item-style">
+							<view wx:if="{{item.notreadnum}}" class="notreadnum">
+								{{item.notreadnum}}
+							</view>
+							{{item.content}}
+						</view>
+					</view>
+				</view>
+				<view class="section-btn">
+					<button class="del-btn" catchtap="delChat" data-item="{{item}}">删除</button>
+				</view>
+			</view> 
+			<view class="noList" wx:if="{{!recordList.length}}">
+				暂无聊天记录
+			</view>
+		</view>
+	</w-popup>
+	<w-popup showPopup="{{chatPopup}}" type="bottom" bind:cancel="clearChat" maskClick="{{true}}">
+		<view class="popup-chat">
+			<scroll-view class="popup-chat-scroll-view" scrollTop="{{chatScrollTop}}" scroll-y="{{true}}">
+				<view class="chat-content" id="chat-content">
+					<block wx:key="index" wx:for="{{chatList}}">
+						<view wx:if="{{item.addtime}}" class="addtime">{{item.addtime}}</view>
+						<view>
+							<view wx:if="{{item.uid==user.id}}" class="right-content">
+								<view wx:if="{{item.format==1}}" class="text-content">{{item.content}}</view>
+								<image class="text-img" wx:elif="{{item.format==2}}" src="{{baseurl + item.content}}" bindtap="preViewImg" data-url="{{baseurl + item.content}}"></image>
+								<video src="{{baseurl + item.content}}" wx:elif="{{item.format==3}}" controls></video>
+								<view wx:elif="{{item.format==5}}" class="voice-content" bindtap="playVoice" data-url="{{baseurl + item.content}}" data-id="{{item.id}}">
+									<text class="voice-icon">{{playingAudioId != item.id ? '🔊' : '⏸'}}</text>
+								</view>
+								<image class="u-avatar" src="{{baseurl + mypic}}" alt=""></image>
+							</view>
+							<view wx:else class="left-content">
+								<image class="u-avatar" src="{{baseurl + nowfpic}}" alt=""></image>
+								<view wx:if="{{item.format==1}}" class="text-content">{{item.content}}</view>
+								<image class="text-img" wx:elif="{{item.format==2}}" src="{{baseurl + item.content}}" bindtap="preViewImg" data-url="{{baseurl + item.content}}"></image>
+								<video src="{{baseurl + item.content}}" wx:elif="{{item.format==3}}" controls></video>
+								<view wx:elif="{{item.format==5}}" class="voice-content" bindtap="playVoice" data-url="{{baseurl + item.content}}" data-id="{{item.id}}">
+									<text class="voice-icon">{{playingAudioId != item.id ? '🔊' : '⏸'}}</text>
+								</view>
+							</view>
+						</view>
+						<view class="clear-float"></view>
+					</block>
+				</view>
+			</scroll-view>
+			<view class="chat-opera">
+				<input class="chat-inp" bindinput="chatKeyInput" value="{{chatForm.content}}" placeholder="请输入内容" confirm-type="send" bindconfirm="addChat"></input>
+				<view class="chat-opera-btn-box">
+					<button class="send-btn" bindtap="addChat">发送</button>
+					<button class="upload-btn" bindtap="uploadSuccess">上传图片</button>
+					<button class="upload-btn" bindtap="uploadSuccess2">上传视频</button>
+					<button class="voice-btn {{isRecording ? 'recording' : ''}}" bindtouchstart="startRecord" bindtouchend="stopRecord" bindtouchcancel="cancelRecord">
+						{{isRecording ? '录音中(' + recordDuration + 's)' : '语音'}}
+					</button>
+					<button class="close-btn" bindtap="clearChat">返回</button>
+				</view>
+			</view>
+		</view>
+	</w-popup>
+</view>

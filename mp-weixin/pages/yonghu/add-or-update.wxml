@@ -1,0 +1,67 @@
+  
+
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="add-box" wx:if="{{showType==1}}">
+		<form class="add-form">
+			<view class="list-item">
+				<view class="label">账号</view>
+				<input class="inp" disabled="{{ro.zhanghao}}" value="{{ruleForm.zhanghao}}" placeholder="账号"  type="text" bindinput="bindKeyInput" data-name="zhanghao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">密码</view>
+				<input class="inp" disabled="{{ro.mima}}" value="{{ruleForm.mima}}" placeholder="密码"  type="text" bindinput="bindKeyInput" data-name="mima"></input>
+			</view>
+			<view class="list-item"
+				bindtap="uploadTap" data-mediatype="image"
+				data-columnname="touxiang">
+				<view class="label">头像</view>
+				<image class="upload-img" wx:if="{{ruleForm.touxiang}}" src="{{baseurl+ruleForm.touxiang}}" mode="aspectFill"></image>
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item">
+				<view class="label">姓名</view>
+				<input class="inp" disabled="{{ro.xingming}}" value="{{ruleForm.xingming}}" placeholder="姓名"  type="text" bindinput="bindKeyInput" data-name="xingming"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">性别</view>
+				<picker class="picker-box" disabled="{{ro.xingbie}}" bindchange="selChange" data-columnname="xingbie" value="{{xingbieIndex}}" range="{{xingbieOptions}}">
+					<view class="picker-text">{{ruleForm.xingbie?ruleForm.xingbie:"请选择性别"}}</view>
+				</picker>
+			</view>
+			<view class="list-item">
+				<view class="label">手机</view>
+				<input class="inp" disabled="{{ro.shouji}}" value="{{ruleForm.shouji}}" placeholder="手机"  type="text" bindinput="bindKeyInput" data-name="shouji"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">年龄</view>
+				<input class="inp" disabled="{{ro.nianling}}" value="{{ruleForm.nianling}}" placeholder="年龄" type="number" bindinput="bindKeyInput" data-name="nianling"></input>
+			</view>
+         
+			
+			<view class="btn-box" >
+				<button  bindtap="beforeSubmit" class="btn-confirm">提交</button>
+			</view>
+		</form>
+
+	</view>
+	<view wx:elif="{{showType==2}}">
+		<view style="width: 100%;display: flex;flex-wrap: wrap;padding: 10px;">
+			<button style="margin: 0 10px 0 0" wx:if="{{format.authChange(isAuth,'用户人数')}}" size="mini" type="primary" bindtap="chartClick1">
+				用户人数
+			</button>
+		</view>
+		<view style="width: 100%;">
+			<view wx:if="{{chartType1}}" style="width: 100%;text-align: center;line-height: 2;font-size: 12px;color: #000">
+				用户人数
+			</view>
+			<w-cav
+				wx:if="{{chartType1}}"
+				style="width: 100%;"
+				type="pie"
+				opts="{{opts1}}"
+				chartData="{{chartData1}}">
+			</w-cav>
+		</view>
+	</view>
+</view>

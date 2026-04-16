@@ -1,0 +1,68 @@
+  
+
+<view class="content">
+	<view class="add-box" wx:if="{{showType==1}}">
+		<form class="add-form">
+			<view class="list-item">
+				<view class="label">民宿编号</view>
+				<input class="inp" disabled="{{ro.minsubianhao}}" value="{{ruleForm.minsubianhao}}" placeholder="民宿编号"  type="text" bindinput="bindKeyInput" data-name="minsubianhao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">民宿名称</view>
+				<input class="inp" disabled="{{ro.minsumingcheng}}" value="{{ruleForm.minsumingcheng}}" placeholder="民宿名称"  type="text" bindinput="bindKeyInput" data-name="minsumingcheng"></input>
+			</view>
+			<view class="list-item"
+				bindtap="uploadTap" data-mediatype="image"
+				data-columnname="pingjiatupian">
+				<view class="label">评价图片</view>
+				<image class="upload-img" wx:if="{{ruleForm.pingjiatupian}}" src="{{baseurl+ruleForm.pingjiatupian}}" mode="aspectFill"></image>
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item">
+				<view class="label">商家账号</view>
+				<input class="inp" disabled="{{ro.shangjiazhanghao}}" value="{{ruleForm.shangjiazhanghao}}" placeholder="商家账号"  type="text" bindinput="bindKeyInput" data-name="shangjiazhanghao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">商家名称</view>
+				<input class="inp" disabled="{{ro.shangjiamingcheng}}" value="{{ruleForm.shangjiamingcheng}}" placeholder="商家名称"  type="text" bindinput="bindKeyInput" data-name="shangjiamingcheng"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">房间类型</view>
+				<input class="inp" disabled="{{ro.fangjianleixing}}" value="{{ruleForm.fangjianleixing}}" placeholder="房间类型"  type="text" bindinput="bindKeyInput" data-name="fangjianleixing"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">评分</view>
+				<picker class="picker-box" disabled="{{ro.pingfen}}" bindchange="selChange" data-columnname="pingfen" value="{{pingfenIndex}}" range="{{pingfenOptions}}">
+					<view class="picker-text">{{ruleForm.pingfen?ruleForm.pingfen:"请选择评分"}}</view>
+				</picker>
+			</view>
+			<view class="list-item">
+				<view class="label">账号</view>
+				<input class="inp" disabled="{{ro.zhanghao}}" value="{{ruleForm.zhanghao}}" placeholder="账号"  type="text" bindinput="bindKeyInput" data-name="zhanghao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">姓名</view>
+				<input class="inp" disabled="{{ro.xingming}}" value="{{ruleForm.xingming}}" placeholder="姓名"  type="text" bindinput="bindKeyInput" data-name="xingming"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">手机</view>
+				<input class="inp" disabled="{{ro.shouji}}" value="{{ruleForm.shouji}}" placeholder="手机"  type="text" bindinput="bindKeyInput" data-name="shouji"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">评价时间</view>
+				<input class="inp" disabled="{{ro.pingjiashijian}}" value="{{ruleForm.pingjiashijian}}" placeholder="评价时间" bindtap="dateTimeShow" data-columnname="pingjiashijian"></input>
+			</view>
+               
+			<view class="list-item">
+				<view class="label">评价内容</view>
+				<textarea class="textarea" value="{{ruleForm.pingjianeirong}}" placeholder="评价内容" disabled="{{ro.pingjianeirong}}" bindinput="bindKeyInput" data-name="pingjianeirong"></textarea>
+			</view>
+			
+			<view class="btn-box" >
+				<button  bindtap="beforeSubmit" class="btn-confirm">提交</button>
+			</view>
+		</form>
+
+		<w-dpk showType="{{pingjiashijianShow}}" bind:dateChange="dateTimeChange" data-columnname="pingjiashijian" bind:datePickerCancellEvent="dateTimeCancel"></w-dpk>
+	</view>
+</view>

@@ -1,0 +1,8 @@
+{
+	"navigationBarTitleText": "资讯分类",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
+	"usingComponents": {
+		"w-popup": "/components/wx-popup/wx-popup"
+	}
+}

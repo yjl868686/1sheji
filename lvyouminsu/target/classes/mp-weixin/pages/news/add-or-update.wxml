@@ -1,0 +1,50 @@
+  
+
+<view class="content">
+	<view class="add-box" wx:if="{{showType==1}}">
+		<form class="add-form">
+			<view class="list-item">
+				<view class="label">标题</view>
+				<input class="inp" disabled="{{ro.title}}" value="{{ruleForm.title}}" placeholder="标题"  type="text" bindinput="bindKeyInput" data-name="title"></input>
+			</view>
+			<view class="list-item"
+				bindtap="uploadTap" data-mediatype="image"
+				data-columnname="picture">
+				<view class="label">图片</view>
+				<image class="upload-img" wx:if="{{ruleForm.picture}}" src="{{baseurl+ruleForm.picture}}" mode="aspectFill"></image>
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item">
+				<view class="label">发布人</view>
+				<input class="inp" disabled="{{ro.name}}" value="{{ruleForm.name}}" placeholder="发布人"  type="text" bindinput="bindKeyInput" data-name="name"></input>
+			</view>
+			<view class="list-item"
+				bindtap="uploadTap" data-mediatype="image"
+				data-columnname="headportrait">
+				<view class="label">头像</view>
+				<image class="upload-img" wx:if="{{ruleForm.headportrait}}" src="{{baseurl+ruleForm.headportrait}}" mode="aspectFill"></image>
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item">
+				<view class="label">分类名称</view>
+				<picker class="picker-box" disabled="{{ro.typename}}" bindchange="selChange" data-columnname="typename" value="{{typenameIndex}}" range="{{typenameOptions}}">
+					<view class="picker-text">{{ruleForm.typename?ruleForm.typename:"请选择分类名称"}}</view>
+				</picker>
+			</view>
+        
+			<view class="list-item">
+				<view class="label">简介</view>
+				<textarea class="textarea" value="{{ruleForm.introduction}}" placeholder="简介" disabled="{{ro.introduction}}" bindinput="bindKeyInput" data-name="introduction"></textarea>
+			</view>
+			<view class="list-editor-item">
+				<view class="label">内容</view>
+				<w-edt class="editor-view" ref="editor" value="{{ruleForm.content}}" placeholder="内容" bind:editorChange="editorChange" data-name="content"></w-edt>
+			</view>
+			
+			<view class="btn-box" >
+				<button  bindtap="beforeSubmit" class="btn-confirm">提交</button>
+			</view>
+		</form>
+
+	</view>
+</view>

@@ -1,0 +1,89 @@
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="detail-container">
+		<swiper class="detail-swiper-box" 
+			indicator-dots="{{false}}" autoplay="{{false}}" 
+			circular="{{false}}" 
+			indicator-active-color="#000000" 
+			indicator-color="rgba(0, 0, 0, .3)" duration="{{500}}" 
+			interval="{{5000}}" vertical="{{false}}">
+			<swiper-item class="swiper-item" wx:for="{{swiperList}}" wx:key="index" wx:for-item="swiper">
+				<image wx:if="{{format.preHttp(swiper)}}" src="{{swiper}}" bindtap="imgView" data-url="{{swiper}}"></image>
+				<image wx:else src="{{baseurl+swiper}}" bindtap="imgView" data-url="{{baseurl + swiper}}"></image>
+			</swiper-item>
+		</swiper>
+		<view class="detail-content">
+
+			<view class="detail-list-item">
+				<view class="label">民宿名称：</view>
+				<view class="text" >{{detail.minsumingcheng}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">商家名称：</view>
+				<view class="text" >{{detail.shangjiamingcheng}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">房间类型：</view>
+				<view class="text" >{{detail.fangjianleixing}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">民宿编号：</view>
+				<view class="text" >{{detail.minsubianhao}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">商家账号：</view>
+				<view class="text" >{{detail.shangjiazhanghao}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">价格/天：</view>
+				<view class="text" >{{detail.jiage}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">入住天数：</view>
+				<view class="text" >{{detail.ruzhutianshu}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">订单金额：</view>
+				<view class="text" >{{detail.dingdanjine}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">取消时间：</view>
+				<view class="text" >{{detail.quxiaoshijian}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">账号：</view>
+				<view class="text" >{{detail.zhanghao}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">姓名：</view>
+				<view class="text" >{{detail.xingming}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">手机：</view>
+				<view class="text" >{{detail.shouji}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">入住间时：</view>
+				<view class="text" >{{detail.startdate}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">结束时间：</view>
+				<view class="text" >{{detail.enddate}}</view>
+			</view>
+
+
+
+
+
+
+
+
+			<view class="bottom-content bg-white button-box">
+
+			</view>
+		</view>
+	</view>
+	<view class="scrollTop" wx:if="{{scrollTop>200}}" bindtap="scrollTopClick">
+		<span class="icon iconfont icon-jiantou07"></span>
+	</view>
+</view>

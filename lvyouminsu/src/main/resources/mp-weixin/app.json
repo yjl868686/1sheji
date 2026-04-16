@@ -1,0 +1,121 @@
+{
+	"pages": [
+		"pages/home/home",
+		"pages/news-detail/news-detail",
+		"pages/yonghu/list",
+		"pages/yonghu/detail",
+		"pages/yonghu/add-or-update",
+		"pages/shangjia/list",
+		"pages/shangjia/detail",
+		"pages/shangjia/add-or-update",
+		"pages/fangjianleixing/list",
+		"pages/fangjianleixing/detail",
+		"pages/fangjianleixing/add-or-update",
+		"pages/minsuxinxi/list",
+		"pages/minsuxinxi/detail",
+		"pages/minsuxinxi/add-or-update",
+		"pages/minsuyuding/list",
+		"pages/minsuyuding/detail",
+		"pages/minsuyuding/add-or-update",
+		"pages/quxiaoyuding/list",
+		"pages/quxiaoyuding/detail",
+		"pages/quxiaoyuding/add-or-update",
+		"pages/minsuruzhu/list",
+		"pages/minsuruzhu/detail",
+		"pages/minsuruzhu/add-or-update",
+		"pages/minsutuifang/list",
+		"pages/minsutuifang/detail",
+		"pages/minsutuifang/add-or-update",
+		"pages/pingjiaxinxi/list",
+		"pages/pingjiaxinxi/detail",
+		"pages/pingjiaxinxi/add-or-update",
+		"pages/news/list",
+		"pages/news/detail",
+		"pages/news/add-or-update",
+		"pages/newstype/list",
+		"pages/newstype/detail",
+		"pages/newstype/add-or-update",
+		"pages/chatmessage/list",
+		"pages/chatmessage/detail",
+		"pages/chatmessage/add-or-update",
+		"pages/friend/list",
+		"pages/friend/detail",
+		"pages/friend/add-or-update",
+		"pages/storeup/list",
+		"pages/storeup/detail",
+		"pages/storeup/add-or-update",
+		"pages/users/list",
+		"pages/users/detail",
+		"pages/users/add-or-update",
+		"pages/center/center"
+	],
+	"window": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "Weixin",
+		"navigationBarBackgroundColor": "#ffffff"
+	},
+	"style": "v2",
+	"componentFramework": "glass-easel",
+	"sitemapLocation": "sitemap.json",
+	"lazyCodeLoading": "requiredComponents",
+	"subPackages": [
+		{
+			"root": "auth",
+			"name": "auth",
+			"pages": [
+				"login/login",
+				"forget/forget",
+				"register/register",
+				"user-info/user-info",
+				"linkOthers/linkOthers"
+			]
+		}
+		, {
+			"root": "buy",
+			"name": "buy",
+			"pages": [
+				"pay-confirm/pay-confirm"
+			]
+		}
+	],
+	"requiredPrivateInfos": [
+		"chooseLocation",
+		"getLocation"
+	],
+	"permission": {
+		"scope.userLocation": {
+			"desc": "你的位置信息将用于小程序位置接口的效果展示"
+		}
+	}, 
+	"tabBar": {
+		"custom": false,
+		"color": "#D4D4D4",
+		"selectedColor": "#FFFFFF",
+		"borderStyle": "white",
+		"backgroundColor": "#03B882",
+		"list": [{
+			"pagePath": "pages/home/home",
+			"iconPath": "static/tabs/index.png",
+			"selectedIconPath": "static/tabs/index1.png",
+			"text": "首页"
+		}
+		,{
+			"pagePath": "pages/minsuxinxi/list",
+			"iconPath": "/static/tabs/icon1.png",
+			"selectedIconPath": "/static/tabs/icon1_act.png",
+			"text": "民宿信息"
+		}
+		,{
+			"pagePath": "pages/news/list",
+			"iconPath": "static/tabs/news.png",
+			"selectedIconPath": "static/tabs/news_act.png",
+			"text": "公告资讯"
+		}
+		,{
+			"pagePath": "pages/center/center",
+			"iconPath": "static/tabs/mine.png",
+			"selectedIconPath": "static/tabs/mine1.png",
+			"text": "我的"
+		}]
+	}
+}

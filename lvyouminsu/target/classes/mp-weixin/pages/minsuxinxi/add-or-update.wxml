@@ -1,0 +1,107 @@
+  
+
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="add-box" wx:if="{{showType==1}}">
+		<form class="add-form">
+			<view class="list-item">
+				<view class="label">民宿编号</view>
+				<view class="right-input">
+					{{ruleForm.minsubianhao}}
+				</view>
+			</view>
+			<view class="list-item">
+				<view class="label">民宿名称</view>
+				<input class="inp" disabled="{{ro.minsumingcheng}}" value="{{ruleForm.minsumingcheng}}" placeholder="民宿名称"  type="text" bindinput="bindKeyInput" data-name="minsumingcheng"></input>
+			</view>
+			<view class="list-item"
+				bindtap="uploadTap" data-mediatype="image"
+				data-columnname="tupian">
+				<view class="label">图片</view>
+				<image class="upload-img" wx:if="{{ruleForm.tupian}}" src="{{baseurl+ruleForm.tupian}}" mode="aspectFill"></image>
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item">
+				<view class="label">房间类型</view>
+				<picker class="picker-box" disabled="{{ro.fangjianleixing}}" bindchange="selChange" data-columnname="fangjianleixing" value="{{fangjianleixingIndex}}" range="{{fangjianleixingOptions}}">
+					<view class="picker-text">{{ruleForm.fangjianleixing?ruleForm.fangjianleixing:"请选择房间类型"}}</view>
+				</picker>
+			</view>
+			<view class="list-item">
+				<view class="label">民宿位置</view>
+				<input class="inp" disabled="{{ro.minsuweizhi}}" value="{{ruleForm.minsuweizhi}}" placeholder="民宿位置"  type="text" bindinput="bindKeyInput" data-name="minsuweizhi"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">房间状态</view>
+				<picker class="picker-box" disabled="{{ro.fangjianzhuangtai}}" bindchange="selChange" data-columnname="fangjianzhuangtai" value="{{fangjianzhuangtaiIndex}}" range="{{fangjianzhuangtaiOptions}}">
+					<view class="picker-text">{{ruleForm.fangjianzhuangtai?ruleForm.fangjianzhuangtai:"请选择房间状态"}}</view>
+				</picker>
+			</view>
+			<view class="list-item">
+				<view class="label">价格/天</view>
+				<input class="inp" disabled="{{ro.jiage}}" value="{{ruleForm.jiage}}" placeholder="价格/天" type="digit" bindinput="bindKeyInput" data-name="jiage"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">房间设施</view>
+				<input class="inp" disabled="{{ro.fangjiansheshi}}" value="{{ruleForm.fangjiansheshi}}" placeholder="房间设施"  type="text" bindinput="bindKeyInput" data-name="fangjiansheshi"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">商家账号</view>
+				<input class="inp" disabled="{{ro.shangjiazhanghao}}" value="{{ruleForm.shangjiazhanghao}}" placeholder="商家账号"  type="text" bindinput="bindKeyInput" data-name="shangjiazhanghao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">商家名称</view>
+				<input class="inp" disabled="{{ro.shangjiamingcheng}}" value="{{ruleForm.shangjiamingcheng}}" placeholder="商家名称"  type="text" bindinput="bindKeyInput" data-name="shangjiamingcheng"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">可约日期</view>
+				<picker class="picker-box" mode="date" value="{{ruleForm.reduciblenum}}" bindchange="dateChange" data-columnname="reduciblenum" disabled="{{ro.reduciblenum}}">
+					<view class="picker-text">{{ruleForm.reduciblenum?ruleForm.reduciblenum:"请选择可约日期"}}</view>
+				</picker>
+			</view>
+                 
+			<view class="list-editor-item">
+				<view class="label">房间简介</view>
+				<w-edt class="editor-view" ref="editor" value="{{ruleForm.fangjianjianjie}}" placeholder="房间简介" bind:editorChange="editorChange" data-name="fangjianjianjie"></w-edt>
+			</view>
+			
+			<view class="btn-box" >
+				<button  bindtap="beforeSubmit" class="btn-confirm">提交</button>
+			</view>
+		</form>
+
+		<w-dpk showType="{{clicktimeShow}}" bind:dateChange="dateTimeChange" data-columnname="clicktime" bind:datePickerCancellEvent="dateTimeCancel"></w-dpk>
+	</view>
+	<view wx:elif="{{showType==2}}">
+		<view style="width: 100%;display: flex;flex-wrap: wrap;padding: 10px;">
+			<button style="margin: 0 10px 0 0" wx:if="{{format.authChange(isAuth,'房间类型占比')}}" size="mini" type="primary" bindtap="chartClick1">
+				房间类型占比
+			</button>
+			<button style="margin: 0 10px 0 0" wx:if="{{format.authChange(isAuth,'民宿浏览量')}}" size="mini" type="primary" bindtap="chartClick2">
+				民宿浏览量
+			</button>
+		</view>
+		<view style="width: 100%;">
+			<view wx:if="{{chartType1}}" style="width: 100%;text-align: center;line-height: 2;font-size: 12px;color: #000">
+				房间类型占比
+			</view>
+			<w-cav
+				wx:if="{{chartType1}}"
+				style="width: 100%;"
+				type="pie"
+				opts="{{opts1}}"
+				chartData="{{chartData1}}">
+			</w-cav>
+			<view wx:if="{{chartType2}}" style="width: 100%;text-align: center;line-height: 2;font-size: 12px;color: #000">
+				民宿浏览量
+			</view>
+			<w-cav
+				wx:if="{{chartType2}}"
+				style="width: 100%;"
+				type="bar"
+				opts="{{opts2}}"
+				chartData="{{chartData2}}">
+			</w-cav>
+		</view>
+	</view>
+</view>

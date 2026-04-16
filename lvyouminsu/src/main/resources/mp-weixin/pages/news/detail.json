@@ -1,0 +1,8 @@
+{
+	"navigationBarTitleText": "公告资讯",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
+	"usingComponents": {
+		"w-popup": "/components/wx-popup/wx-popup"
+	}
+}

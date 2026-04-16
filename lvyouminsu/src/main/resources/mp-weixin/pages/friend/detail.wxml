@@ -1,0 +1,53 @@
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="detail-container">
+		<view class="detail-content">
+
+			<view class="detail-list-item">
+				<view class="label">用户ID：</view>
+				<view class="text" >{{detail.uid}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">好友用户ID：</view>
+				<view class="text" >{{detail.fid}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">名称：</view>
+				<view class="text" >{{detail.name}}</view>
+			</view>
+			<view class="detail-img-item">
+				<image wx:if="{{detail.picture}}" src="{{baseurl+detail.picture}}"></image>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">角色：</view>
+				<view class="text" >{{detail.role}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">表名：</view>
+				<view class="text" >{{detail.tablename}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">别名：</view>
+				<view class="text" >{{detail.alias}}</view>
+			</view>
+			<view class="detail-list-item">
+				<view class="label">类型(0:好友申请，1:好友，2:消息)：</view>
+				<view class="text" >{{detail.type}}</view>
+			</view>
+
+
+
+
+
+
+
+
+			<view class="bottom-content bg-white button-box">
+
+			</view>
+		</view>
+	</view>
+	<view class="scrollTop" wx:if="{{scrollTop>200}}" bindtap="scrollTopClick">
+		<span class="icon iconfont icon-jiantou07"></span>
+	</view>
+</view>

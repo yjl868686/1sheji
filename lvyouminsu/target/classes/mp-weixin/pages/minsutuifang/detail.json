@@ -1,0 +1,8 @@
+{
+	"navigationBarTitleText": "民宿退房",
+	"navigationBarBackgroundColor": "#FFFFFF",
+	"navigationBarTextStyle": "black",
+	"usingComponents": {
+		"w-popup": "/components/wx-popup/wx-popup"
+	}
+}

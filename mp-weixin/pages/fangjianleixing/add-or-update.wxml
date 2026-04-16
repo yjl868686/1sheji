@@ -1,0 +1,18 @@
+  
+
+<view class="content">
+	<view class="add-box" wx:if="{{showType==1}}">
+		<form class="add-form">
+			<view class="list-item">
+				<view class="label">房间类型</view>
+				<input class="inp" disabled="{{ro.fangjianleixing}}" value="{{ruleForm.fangjianleixing}}" placeholder="房间类型"  type="text" bindinput="bindKeyInput" data-name="fangjianleixing"></input>
+			</view>
+ 
+			
+			<view class="btn-box" >
+				<button  bindtap="beforeSubmit" class="btn-confirm">提交</button>
+			</view>
+		</form>
+
+	</view>
+</view>

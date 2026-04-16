@@ -1,0 +1,181 @@
+.content{ 
+	min-height: 100vh;
+	box-sizing: border-box;
+}
+.login-box {
+	padding: 24rpx;
+	align-content: center;
+	background: url(http://codegen.caihongy.cn/20251205/35b6d7e2066e4b9c943670d1e29b86d6.jpg) no-repeat center top / 100% 100%,#fff;
+	display: flex;
+	width: 100%;
+	min-height: 100vh;
+	align-items: center;
+	flex-wrap: wrap;
+	height: auto;
+	.login-form {
+		border: 0px solid #ffffff;
+		padding: 60rpx 48rpx 48rpx 48rpx;
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		border-radius: 20rpx;
+		align-content: flex-start;
+		background: none;
+		width: 100%;
+		justify-content: space-between;
+		position: relative;
+		text-align: center;
+		height: auto;
+		.login-img {
+			border-radius: 20rpx;
+			margin: 0 auto 24rpx auto;
+			top: -220rpx;
+			left: 40%;
+			display: none;
+			width: 160rpx;
+			position: absolute;
+			height: 160rpx;
+		}
+		.login-form-item {
+			border: 2rpx solid #1ccb96;
+			border-radius: 20rpx;
+			margin: 0 0 40rpx 0;
+			background: #ffffff80;
+			display: flex;
+			width: 100%;
+			align-items: center;
+			height: auto;
+			.login-form-label {
+				border-radius: 20rpx;
+				color: #1ccb96;
+				background: none;
+				width: auto;
+				font-size: 28rpx;
+				line-height: 60rpx;
+				text-align: center;
+				min-width: 160rpx;
+			}
+			.login-form-inp {
+				border: 0px solid #23baf7;
+				border-radius: 20rpx;
+				padding: 0 24rpx 0 24rpx;
+				margin: 0px;
+				color: #333;
+				flex: 1;
+				background: none;
+				font-size: 28rpx;
+				line-height: 80rpx;
+				text-align: left;
+				height: 80rpx;
+			}
+		}
+		.login-form-picker {
+			border: 2rpx solid #1ccb96;
+			border-radius: 20rpx;
+			margin: 0 0 24rpx 0;
+			background: #ffffff80;
+			display: flex;
+			width: 100%;
+			align-items: center;
+			height: auto;
+			.login-form-label {
+				border-radius: 20rpx;
+				color: #1ccb96;
+				background: none;
+				width: auto;
+				font-size: 28rpx;
+				line-height: 60rpx;
+				text-align: center;
+				min-width: 160rpx;
+			}
+			.picker-box {
+				border: 0px solid #23baf7;
+				border-radius: 20rpx;
+				padding: 0 20rpx;
+				color: #666;
+				flex: 1;
+				background: none;
+				font-size: 28rpx;
+				line-height: 80rpx;
+				text-align: left;
+				height: 80rpx;
+			}
+		}
+		.login-btn-submit {
+			border: 0;
+			border-radius: 20rpx;
+			padding: 0 40rpx;
+			margin: 24rpx 0 40rpx 0;
+			color: #fff;
+			background: #1ccb96;
+			display: inline-block;
+			width: 100%;
+			font-size: 32rpx;
+			line-height: 88rpx;
+			min-width: 200rpx;
+			height: 88rpx;
+		}
+		.wxlogin-btn-submit {
+			border: 0;
+			border-radius: 20rpx;
+			padding: 0 40rpx 0 40rpx;
+			margin: 40rpx 0 24rpx 0;
+			color: #fff;
+			background: #1ccb96;
+			width: 100%;
+			font-size: 32rpx;
+			line-height: 88rpx;
+			height: 88rpx;
+			order: 2;
+		}
+		.register-box {
+			padding: 0;
+			margin: 0;
+			display: inline-block;
+			width: 100%;
+			flex-wrap: wrap;
+			height: auto;
+			.register-btn {
+				border: 2rpx solid #1ccb96;
+				border-radius: 16rpx;
+				padding: 0;
+				margin: 0 20rpx 40rpx 0;
+				color: #1ccb96;
+				background: #ffffff80;
+				display: inline-block;
+				width: 100%;
+				font-size: 32rpx;
+				line-height: 88rpx;
+				height: 88rpx;
+			}
+			.forget-btn {
+				border: 2rpx solid #1ccb96;
+				border-radius: 16rpx;
+				padding: 16rpx 0 16rpx 0;
+				color: #1ccb96;
+				background: #ffffff80;
+				width: 100%;
+				font-size: 30rpx;
+				text-align: center;
+			}
+		}
+		.idea1 {
+			background: #ff0000;
+			display: none;
+			width: 100%;
+			height: 80rpx;
+		}
+		.idea2 {
+			background: #ff0000;
+			display: none;
+			width: 100%;
+			height: 80rpx;
+		}
+		.idea3 {
+			background: #ff0000;
+			display: none;
+			width: 100%;
+			height: 80rpx;
+		}
+	}
+}

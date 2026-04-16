@@ -1,0 +1,121 @@
+  
+
+<wxs src="../../utils/format.wxs" module="format" />
+<view class="content">
+	<view class="add-box" wx:if="{{showType==1}}">
+		<form class="add-form">
+			<view class="list-item">
+				<view class="label">民宿编号</view>
+				<input class="inp" disabled="{{ro.minsubianhao}}" value="{{ruleForm.minsubianhao}}" placeholder="民宿编号"  type="text" bindinput="bindKeyInput" data-name="minsubianhao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">民宿名称</view>
+				<input class="inp" disabled="{{ro.minsumingcheng}}" value="{{ruleForm.minsumingcheng}}" placeholder="民宿名称"  type="text" bindinput="bindKeyInput" data-name="minsumingcheng"></input>
+			</view>
+			<view class="list-item"
+				bindtap="uploadTap" data-mediatype="image"
+				data-columnname="tupian">
+				<view class="label">图片</view>
+				<image class="upload-img" wx:if="{{ruleForm.tupian}}" src="{{baseurl+ruleForm.tupian}}" mode="aspectFill"></image>
+				<image class="upload-img" wx:else src="../../static/upload.png" mode="aspectFill"></image>
+			</view>
+			<view class="list-item">
+				<view class="label">商家账号</view>
+				<input class="inp" disabled="{{ro.shangjiazhanghao}}" value="{{ruleForm.shangjiazhanghao}}" placeholder="商家账号"  type="text" bindinput="bindKeyInput" data-name="shangjiazhanghao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">商家名称</view>
+				<input class="inp" disabled="{{ro.shangjiamingcheng}}" value="{{ruleForm.shangjiamingcheng}}" placeholder="商家名称"  type="text" bindinput="bindKeyInput" data-name="shangjiamingcheng"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">房间类型</view>
+				<input class="inp" disabled="{{ro.fangjianleixing}}" value="{{ruleForm.fangjianleixing}}" placeholder="房间类型"  type="text" bindinput="bindKeyInput" data-name="fangjianleixing"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">价格/天</view>
+				<input class="inp" disabled="{{ro.jiage}}" value="{{ruleForm.jiage}}" placeholder="价格/天" type="digit" bindinput="bindKeyInput" data-name="jiage"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">入住天数</view>
+				<input class="inp" disabled value="{{ruzhutianshu}}" placeholder="入住天数"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">订单金额</view>
+				<input class="inp" disabled value="{{dingdanjine}}" placeholder="订单金额"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">订单状态</view>
+				<picker class="picker-box" disabled="{{ro.dingdanzhuangtai}}" bindchange="selChange" data-columnname="dingdanzhuangtai" value="{{dingdanzhuangtaiIndex}}" range="{{dingdanzhuangtaiOptions}}">
+					<view class="picker-text">{{ruleForm.dingdanzhuangtai?ruleForm.dingdanzhuangtai:"请选择订单状态"}}</view>
+				</picker>
+			</view>
+			<view class="list-item">
+				<view class="label">预约时间</view>
+				<input class="inp" disabled="{{ro.yuyueshijian}}" value="{{ruleForm.yuyueshijian}}" placeholder="预约时间" bindtap="dateTimeShow" data-columnname="yuyueshijian"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">账号</view>
+				<input class="inp" disabled="{{ro.zhanghao}}" value="{{ruleForm.zhanghao}}" placeholder="账号"  type="text" bindinput="bindKeyInput" data-name="zhanghao"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">姓名</view>
+				<input class="inp" disabled="{{ro.xingming}}" value="{{ruleForm.xingming}}" placeholder="姓名"  type="text" bindinput="bindKeyInput" data-name="xingming"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">手机</view>
+				<input class="inp" disabled="{{ro.shouji}}" value="{{ruleForm.shouji}}" placeholder="手机"  type="text" bindinput="bindKeyInput" data-name="shouji"></input>
+			</view>
+			<view class="list-item">
+				<view class="label">入住间时</view>
+				<picker class="picker-box" mode="date" value="{{ruleForm.startdate}}" bindchange="dateChange" data-columnname="startdate" disabled="{{ro.startdate}}">
+					<view class="picker-text">{{ruleForm.startdate?ruleForm.startdate:"请选择入住间时"}}</view>
+				</picker>
+			</view>
+			<view class="list-item">
+				<view class="label">结束时间</view>
+				<picker class="picker-box" mode="date" value="{{ruleForm.enddate}}" bindchange="dateChange" data-columnname="enddate" disabled="{{ro.enddate}}">
+					<view class="picker-text">{{ruleForm.enddate?ruleForm.enddate:"请选择结束时间"}}</view>
+				</picker>
+			</view>
+                   
+			
+			<view class="btn-box" >
+				<button  bindtap="beforeSubmit" class="btn-confirm">提交</button>
+			</view>
+		</form>
+
+		<w-dpk showType="{{yuyueshijianShow}}" bind:dateChange="dateTimeChange" data-columnname="yuyueshijian" bind:datePickerCancellEvent="dateTimeCancel"></w-dpk>
+	</view>
+	<view wx:elif="{{showType==2}}">
+		<view style="width: 100%;display: flex;flex-wrap: wrap;padding: 10px;">
+			<button style="margin: 0 10px 0 0" wx:if="{{format.authChange(isAuth,'订单数量')}}" size="mini" type="primary" bindtap="chartClick1">
+				订单数量
+			</button>
+			<button style="margin: 0 10px 0 0" wx:if="{{format.authChange(isAuth,'订单金额')}}" size="mini" type="primary" bindtap="chartClick2">
+				订单金额
+			</button>
+		</view>
+		<view style="width: 100%;">
+			<view wx:if="{{chartType1}}" style="width: 100%;text-align: center;line-height: 2;font-size: 12px;color: #000">
+				订单数量
+			</view>
+			<w-cav
+				wx:if="{{chartType1}}"
+				style="width: 100%;"
+				type="column"
+				opts="{{opts1}}"
+				chartData="{{chartData1}}">
+			</w-cav>
+			<view wx:if="{{chartType2}}" style="width: 100%;text-align: center;line-height: 2;font-size: 12px;color: #000">
+				订单金额
+			</view>
+			<w-cav
+				wx:if="{{chartType2}}"
+				style="width: 100%;"
+				type="line"
+				opts="{{opts2}}"
+				chartData="{{chartData2}}">
+			</w-cav>
+		</view>
+	</view>
+</view>
